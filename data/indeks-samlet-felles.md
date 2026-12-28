@@ -1,6 +1,6 @@
 # Samlet indeks – Arild Karlsens atferdsanalytiske tekster
 
-Sammenslått 27. desember 2026 fra Dags indeks (1464) og Arilds gruppeindeks (1528), duplikater luket på permalink-/comment-ID (207 duplikater). Unike oppføringer: **2785**. Kildefelt per oppføring: dag / arild / begge. Samlingen er ikke fullstendig; søket fortsetter etter avtalt fordeling. Ingen publisering før Arild godkjenner lett redigerte versjoner.
+Sammenslått 27. desember 2026 fra Dags indeks (1464) og Arilds gruppeindeks (1528), duplikater luket på permalink-/comment-ID (207 duplikater). Unike oppføringer: **2839**. Kildefelt per oppføring: dag / arild / begge. Samlingen er ikke fullstendig; søket fortsetter etter avtalt fordeling. Ingen publisering før Arild godkjenner lett redigerte versjoner. Tillegg 28. desember 2026: 54 nye oppføringer fra Dag/Rocky (2016, Atferdsviteres varslinger), uten oppsummering/tema.
 
 ### 2010-10-24 – Skinner om seg selv som organisme
 - **Indeks-kilde:** dag
@@ -3174,11 +3174,219 @@ Sammenslått 27. desember 2026 fra Dags indeks (1464) og Arilds gruppeindeks (15
 
 ### 2016
 
+### 2016-01-01 – Oppstår atferd innenfra?
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1010003032392607/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1010003032392607
+
+### 2016-01-02 – Takket Gud for brorens overlevelse
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1010555569004020/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1010555569004020
+
+### 2016-01-03 – Gener, tarmflora og autisme
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1011060955620148/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1011060955620148
+
+### 2016-01-12 – Fordoble bensinavgiftene
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1015819618477615/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1015819618477615
+
+### 2016-01-12 – Rusforbud, alkohol og psykofarmaka
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1015681478491429/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1015681478491429
+
+### 2016-01-13 – Anoreksi som psykisk sykdom
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1016271635099080/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1016271635099080
+
+### 2016-01-16 – Eksporter atferdsanalyse, ikke våpen
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1017674024958841/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1017674024958841
+
 ### 2016-01-17 – AVGJØRELSE I TILSYNSSAK MOT PSYKOLOG ARILD KARLSEN
 - **Indeks-kilde:** arild
 - **Lenke:** https://facebook.com/groups/2369897289/permalink/10153845510812290/
 - Type: innlegg · Gruppe: Norsk forum for atferdsanalyse (offentlig) · Relevans: kjerne
 - Tema/nøkkelord: atferdsanaly, atferdsviter, forsterk, atferd
+
+### 2016-01-17 – Tilsynssaken mot psykolog Arild Karlsen
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1018360678223509/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** kjerne
+- **post_id:** 1018360678223509
+
+### 2016-01-17 – Indre lyst forklarer ikke trakassering
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1018293071563603/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** kjerne
+- **post_id:** 1018293071563603
+
+### 2016-01-17 – Broderi som klimakamp og religionskritikk
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1018228154903428/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1018228154903428
+
+### 2016-01-18 – Bevissthet, hjerne og seleksjon ved konsekvenser
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1018887681504142/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** kjerne
+- **post_id:** 1018887681504142
+
+### 2016-01-19 – Glede som forsterkere i Ecuador
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1019332588126318/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1019332588126318
+
+### 2016-01-19 – Den hjerteløse staten
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1019254481467462/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1019254481467462
+
+### 2016-01-20 – Kirker stenges: hvor er Gud?
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1019872318072345/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1019872318072345
+
+### 2016-01-21 – Eksperiment: be Gud om å dø
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1020401588019418/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1020401588019418
+
+### 2016-01-21 – Stimuli virker på atferd: korset i debatt
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1020356261357284/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1020356261357284
+
+### 2016-01-21 – Snåsamenn mot legevitenskap
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1020316758027901/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1020316758027901
+
+### 2016-01-22 – Artene ble tilpasset av miljøene
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1020836077975969/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** kjerne
+- **post_id:** 1020836077975969
+
+### 2016-01-24 – Programmerere arrangerer betingelser for atferd
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1021750694551174/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** kjerne
+- **post_id:** 1021750694551174
+
+### 2016-01-27 – Dataspill forsterker atferd umiddelbart
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1023475617712015/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** kjerne
+- **post_id:** 1023475617712015
+
+### 2016-01-27 – Utestengt fra Facebook for kvakksalver-kommentar
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1023457671047143/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1023457671047143
+
+### 2016-01-30 – Psykiatrien må legges ned: Zyprexa-saken
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1025088520884058/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** kjerne
+- **post_id:** 1025088520884058
+
+### 2016-01-30 – Avdøde i rommet, drømmer og hallusinasjoner
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1025019664224277/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** kjerne
+- **post_id:** 1025019664224277
+
+### 2016-01-31 – Selvkontroll og skriftlige atferdskontrakter
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1025572994168944/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** kjerne
+- **post_id:** 1025572994168944
+
+### 2016-02-04 – Finnes den frie viljen?
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1027966057262971/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** kjerne
+- **post_id:** 1027966057262971
+
+### 2016-02-05 – Nevrovitenskap mot forsterkningsbetingelser
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1028463560546554/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** kjerne
+- **post_id:** 1028463560546554
 
 ### 2016-02-18 – I Aftenposten står det en meget godt skrevet kronikk som norske atferdsanalytikere må ta stilling til: Kronikk…
 - **Indeks-kilde:** arild
@@ -3192,6 +3400,230 @@ Sammenslått 27. desember 2026 fra Dags indeks (1464) og Arilds gruppeindeks (15
 - Type: kommentar · Gruppe: Norsk forum for atferdsanalyse (offentlig) · Relevans: grensetilfelle
 - Tema/nøkkelord: behandling
 - Kommentar til innlegg: AVGJØRELSE I TILSYNSSAK MOT PSYKOLOG ARILD KARLSEN (https://facebook.com/groups/2369897289/permalink/10153845510812290/)
+
+### 2016-02-19 – Halsbånd mot uønsket bjeffing
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1035929013133342/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1035929013133342
+
+### 2016-02-29 – Stein i skoen og aversiv stimulus
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1042115502514693/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** kjerne
+- **post_id:** 1042115502514693
+
+### 2016-03-01 – Seksualitet og andre forsterkere
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1042609452465298/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1042609452465298
+
+### 2016-03-06 – Født med vinnertalent
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1045570148835895/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1045570148835895
+
+### 2016-03-07 – Sikkerhetsbelte, bøter og atferd
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1046125355447041/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1046125355447041
+
+### 2016-03-07 – Produkt av sine handlinger
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1046118145447762/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1046118145447762
+
+### 2016-03-07 – Hitchens som tvilende ateist
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1046101052116138/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1046101052116138
+
+### 2016-03-08 – Musikk og positive forsterkere må forbys
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1046544478738462/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1046544478738462
+
+### 2016-03-09 – Matstimuli og atferdsfrekvenser
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1047105105349066/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** kjerne
+- **post_id:** 1047105105349066
+
+### 2016-03-10 – Psykologspesialist mot idiotpsykiatrien
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1047732581952985/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1047732581952985
+
+### 2016-03-10 – Soldater trenes til å drepe
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1047722838620626/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1047722838620626
+
+### 2016-03-11 – Mer læring i barnehagen uten måling
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1048322371894006/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1048322371894006
+
+### 2016-03-13 – Flyveren full av antipsykotika
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1049643445095232/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1049643445095232
+
+### 2016-03-14 – Lærerutdanning og pedagogikk i hjernebarken
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1050369791689264/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1050369791689264
+
+### 2016-03-14 – Filosof om valg, autonomi og frihet
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1050364841689759/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** kjerne
+- **post_id:** 1050364841689759
+
+### 2016-03-15 – Breiviks nazihilsen er lært atferd
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1050954338297476/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1050954338297476
+
+### 2016-03-16 – Treningssentre, målinger og teknologi
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1051742201552023/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1051742201552023
+
+### 2016-03-16 – Betale for andres overtro
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1051681064891470/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1051681064891470
+
+### 2016-03-17 – Slå egne rekorder, ikke andres
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1052463448146565/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** kjerne
+- **post_id:** 1052463448146565
+
+### 2016-03-18 – Statlig støtte til trossamfunn
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1053159441410299/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1053159441410299
+
+### 2016-03-19 – Diagnoser for kjønn og seksualitet
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1053873928005517/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1053873928005517
+
+### 2016-03-21 – Gamlinger, trening og forsterkere
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1055331574526419/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1055331574526419
+
+### 2016-03-23 – Forandre betingelsene for menneskers atferd
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1057493747643535/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1057493747643535
+
+### 2016-03-25 – Spotlight, presteovergrep og Guds fravær
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1059714634088113/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1059714634088113
+
+### 2016-03-26 – Duolingo og språklæring i hjernen
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1060307117362198/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** grensetilfelle
+- **post_id:** 1060307117362198
+
+### 2016-03-27 – Bettelheim, kjøleskapsmødre og autisme
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1061693623890214/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** kjerne
+- **post_id:** 1061693623890214
+
+### 2016-03-29 – Sukker virker ikke på et belønningssenter
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1063640050362238/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** kjerne
+- **post_id:** 1063640050362238
+
+### 2016-03-30 – Selvkontroll er å forandre forsterkningsbetingelser
+- **Indeks-kilde:** dag
+- **Lenke:** https://facebook.com/groups/118002431592676/permalink/1065043890221854/
+- **Kilde:** Gruppe: Atferdsviteres varslinger – whistlings from behaviorists
+- **Gruppe:** Atferdsviteres varslinger – whistlings from behaviorists
+- **Relevans:** kjerne
+- **post_id:** 1065043890221854
 
 ### 2016-03-31 – Bonuslønn og forsterkning på jobben
 - **Indeks-kilde:** dag
