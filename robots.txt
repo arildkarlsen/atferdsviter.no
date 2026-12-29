@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://atferdsviter.no/sitemap.xml
