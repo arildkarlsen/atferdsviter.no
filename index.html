@@ -32,6 +32,7 @@
 <script>const D=[...window.__ARKIV1,...window.__ARKIV2,...window.__ARKIV3];
 const THEME_SLUG={"Religion og overtro": "religion-og-overtro", "Barn og barnevern": "barn-og-barnevern", "Skinner og atferdsanalyse": "skinner-og-atferdsanalyse", "Forsterkning": "forsterkning", "Straff og tvang": "straff-og-tvang", "Sinn og følelser": "sinn-og-folelser", "Teknologi og KI": "teknologi-og-ki", "Psykiatri og diagnoser": "psykiatri-og-diagnoser", "Politikk og samfunn": "politikk-og-samfunn", "Rus og avhengighet": "rus-og-avhengighet", "Skole og undervisning": "skole-og-undervisning", "Verbal atferd og språk": "verbal-atferd-og-sprak", "Autisme og utviklingshemming": "autisme-og-utviklingshemming", "Motstandstrening": "motstandstrening"};
 
+const NYESTE=new Set(D.map((x,i)=>[x,i]).sort((a,b)=>b[0].date.localeCompare(a[0].date)||a[1]-b[1]).slice(0,10).map(p=>p[0]));
 let shown=100, single=null;
 const $=id=>document.getElementById(id);
 const years=[...new Set(D.map(x=>x.date.slice(0,4)))].sort().reverse();
@@ -103,7 +104,7 @@ function render(){
   $('list').innerHTML=f.slice(0,shown).map(r=>{const x=r.x;
     const fast=x.text?'/tekst/'+x.slug+'.html':'/#oppforing-'+x.slug;
     const fastAbs='https://atferdsviter.no'+fast;
-    return `<article id="oppforing-${x.slug}"><div class="meta">${x.date}${x.text?' · '+x._min+' min lesetid':''}</div>`
+    return `<article id="oppforing-${x.slug}"><div class="meta">${NYESTE.has(x)?'<span class="badge ny">Ny</span> ':''}${x.date}${x.text?' · '+x._min+' min lesetid':''}</div>`
     +`<h2>${x.text?'<a href="'+fast+'">'+esc(x.title)+'</a>':esc(x.title)}</h2>`
     +`<p><span class="badge">${esc(x.source)}${x.group?' · '+esc(x.group):''}</span><span class="badge">${esc(x.type)}</span><span class="badge">${esc(x.rel)}</span>${x.text?'<span class="badge">Hele teksten</span>':''}</p>`
     +(x.summary?`<p>${esc(x.summary)}</p>`:'')

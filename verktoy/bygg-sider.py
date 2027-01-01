@@ -119,6 +119,7 @@ article h2 a:hover{text-decoration:underline}
 .badge{display:inline-block;background:var(--badge);border-radius:999px;padding:2px 9px;margin:0 5px 5px 0;font-size:14px}
 a.badge{color:var(--text);text-decoration:none}
 a.badge:hover{text-decoration:underline}
+.badge.ny{background:var(--accent);color:var(--bg);font-weight:700}
 .themebtn{cursor:pointer;border:1px solid var(--line);background:var(--badge);border-radius:999px;padding:2px 9px;margin:0 5px 5px 0;font-size:14px;color:var(--text)}
 details{margin:10px 0}
 summary{cursor:pointer;color:var(--accent);font-weight:600}
@@ -405,6 +406,7 @@ const THEME_SLUG={json.dumps(theme_slug, ensure_ascii=False)};
 
 
 ARKIV_JS = r"""
+const NYESTE=new Set(D.map((x,i)=>[x,i]).sort((a,b)=>b[0].date.localeCompare(a[0].date)||a[1]-b[1]).slice(0,10).map(p=>p[0]));
 let shown=100, single=null;
 const $=id=>document.getElementById(id);
 const years=[...new Set(D.map(x=>x.date.slice(0,4)))].sort().reverse();
@@ -476,7 +478,7 @@ function render(){
   $('list').innerHTML=f.slice(0,shown).map(r=>{const x=r.x;
     const fast=x.text?'/tekst/'+x.slug+'.html':'/#oppforing-'+x.slug;
     const fastAbs='https://atferdsviter.no'+fast;
-    return `<article id="oppforing-${x.slug}"><div class="meta">${x.date}${x.text?' · '+x._min+' min lesetid':''}</div>`
+    return `<article id="oppforing-${x.slug}"><div class="meta">${NYESTE.has(x)?'<span class="badge ny">Ny</span> ':''}${x.date}${x.text?' · '+x._min+' min lesetid':''}</div>`
     +`<h2>${x.text?'<a href="'+fast+'">'+esc(x.title)+'</a>':esc(x.title)}</h2>`
     +`<p><span class="badge">${esc(x.source)}${x.group?' · '+esc(x.group):''}</span><span class="badge">${esc(x.type)}</span><span class="badge">${esc(x.rel)}</span>${x.text?'<span class="badge">Hele teksten</span>':''}</p>`
     +(x.summary?`<p>${esc(x.summary)}</p>`:'')
