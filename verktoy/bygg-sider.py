@@ -39,6 +39,30 @@ TEMA_INTRO = {
 }
 
 
+# Temaklassifisering (nøkkelord) — kjøres på nytt ved hver bygging;
+# eksisterende temaer beholdes, nye treff legges til.
+import re
+THEMES={
+ "Skinner og atferdsanalyse":[r"skinner",r"atferdsanalyse",r"atferdsanalytisk",r"behavioris",r"radikal behaviorisme",r"seleksjon ved konsekvenser",r"operant",r"betinging",r"atferdsvitenskap",r"behavior analysis",r"\baba\b",r"eab\b",r"nafo",r"atferdsviter"],
+ "Forsterkning":[r"forsterk",r"reinforc",r"positiv forsterkning",r"negativ forsterkning",r"ekstinksjon",r"utslukking",r"konsekvenser",r"token",r"belønn"],
+ "Psykiatri og diagnoser":[r"psykiatri",r"diagnos",r"psykisk",r"adhd",r"depresjon",r"angst",r"schizofreni",r"bipolar",r"personlighetsforstyrrelse",r"medisin",r"psykofarmaka",r"terapi",r"psykolog"],
+ "Religion og overtro":[r"religion",r"gud\b",r"overtro",r"jehova",r"kristen",r"islam",r"muslim",r"bibel",r"kirke",r"ateis",r"magisk tenkning",r"astrologi",r"homeopati",r"alternativ behandling",r"paranormal",r"sjel\b"],
+ "Barn og barnevern":[r"barnevern",r"\bbarn\b",r"oppdragelse",r"foreldre",r"omsorg",r"fosterhjem",r"ungdom",r"spedbarn"],
+ "Straff og tvang":[r"straff",r"tvang",r"fengsel",r"kriminal",r"politi",r"rettsvesen",r"domstol",r"vold"],
+ "Politikk og samfunn":[r"politikk",r"politiker",r"storting",r"regjering",r"parti",r"valg",r"samfunn",r"demokrati",r"frp\b",r"arbeiderpartiet",r"høyre\b",r"mdg\b",r"klima",r"innvandring"],
+ "Skole og undervisning":[r"skole",r"undervisning",r"lærer",r"elev",r"læringsstil",r"presisjonsopplæring",r"direct instruction",r"pedagog",r"utdanning",r"lesing",r"regning"],
+ "Verbal atferd og språk":[r"verbal atferd",r"språk",r"lesing",r"skriving",r"ord\b",r"begrep",r"kommunikasjon",r"tale\b"],
+ "Sinn og følelser":[r"sinn\b",r"følelse",r"tanker",r"bevissthet",r"mental",r"fri vilje",r"selv\b",r"personlighet",r"emosjon",r"vilje"],
+ "Autisme og utviklingshemming":[r"autisme",r"autist",r"utviklingshemming",r"utviklingshemmet",r"down syndrom",r"eibi",r"tidlig intensiv",r"funksjonshemming",r"spesialpedagog"],
+ "Teknologi og KI":[r"kunstig intelligens",r"\bki\b",r"teknologi",r"datamaskin",r"robot",r"internett",r"facebook",r"sosiale medier",r"chatgpt",r"maskinlæring"],
+ "Motstandstrening":[r"motstandstrening",r"kontraatferd",r"motstand"],
+ "Rus og avhengighet":[r"\brus\b",r"avhengighet",r"alkohol",r"narkotika",r"heroin",r"cannabis",r"røyking",r"spillavhengighet",r"avhengig",r"dop\b",r"vin\b",r"øl\b"],
+}
+def klassifiser_temaer(text):
+    t=(text or '').lower()
+    return [name for name,pats in THEMES.items() if any(re.search(p,t) for p in pats)]
+
+
 def slugify(s, maxlen=70):
     s = s.lower().replace("æ", "ae").replace("ø", "o").replace("å", "a")
     s = unicodedata.normalize("NFKD", s)
@@ -162,6 +186,28 @@ def deling(url, title):
 <button type="button" data-del="{esc(url)}">Del …</button></div>"""
 
 
+def bilde_note(d):
+    """Bildemetadata fra Facebook: ingen bildefiler finnes i dataene,
+    bare medietype og ev. OCR/oppsummering. Vis en ærlig note med
+    lenke til originalen i stedet for å late som bildet er her."""
+    bilder = d.get("images") or []
+    if not bilder:
+        return ""
+    deler = []
+    for b in bilder:
+        t = b.get("media_type") or ""
+        slag = "video" if "video" in t else "bilde"
+        tekst = (b.get("media_summary") or b.get("media_ocr") or "").strip()
+        if tekst:
+            deler.append(f'<div class="ingress"><strong>Tekst i {slag}et '
+                         f'(maskinlest):</strong> {esc(tekst)}</div>')
+        else:
+            deler.append(f'<p class="note">Innlegget hadde {slag} på Facebook; '
+                         f'se <a href="{esc(d["link"])}" target="_blank" '
+                         f'rel="noopener">originalen</a>.</p>')
+    return "\n".join(deler)
+
+
 def main():
     src = Path(sys.argv[1]).read_text(encoding="utf-8")
     out = Path(sys.argv[2])
@@ -169,11 +215,26 @@ def main():
     D, _ = json.JSONDecoder().raw_decode(src[i:])
 
     # Slugs for alle oppføringer (stabile: dato + tittel)
-    used = Counter()
+    # Temaer: klassifiser på nytt fra tittel/oppsummering/fulltekst,
+    # behold eksisterende temaer (union) så ingen mister tema.
     for d in D:
+        funnet = klassifiser_temaer(
+            d.get("title", "") + " " + d.get("summary", "") + " " + (d.get("text") or ""))
+        d["themes"] = list(dict.fromkeys(list(d.get("themes", [])) + funnet))
+    # Slugs: behold eksisterende (faste lenker), tildel nye unike til resten
+    used = Counter(d["slug"] for d in D if d.get("slug"))
+    for d in D:
+        if d.get("slug"):
+            continue
         base = f"{d['date']}-{slugify(d['title'])}"
-        used[base] += 1
-        d["slug"] = base if used[base] == 1 else f"{base}-{used[base]}"
+        n = used[base] + 1
+        slug = base if n == 1 else f"{base}-{n}"
+        while used[slug]:
+            n += 1
+            slug = f"{base}-{n}"
+        used[base] = n
+        used[slug] = 1
+        d["slug"] = slug
 
     themes = Counter(t for d in D for t in d.get("themes", []))
     theme_slug = {t: slugify(t) for t in themes}
@@ -224,6 +285,7 @@ def main():
 <h1>{esc(d['title'])}</h1>
 <p>{tema_badges}</p>
 {('<div class="ingress"><strong>Om teksten:</strong> ' + esc(d['summary']) + '</div>') if d.get('summary') else ''}
+{bilde_note(d)}
 <div class="tekstbody">
 {paragraphs(d['text'])}
 </div>
