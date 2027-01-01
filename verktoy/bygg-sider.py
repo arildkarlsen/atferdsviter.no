@@ -137,7 +137,36 @@ mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:3px}
 .temaliste-oppforinger{list-style:none;padding:0}
 .temaliste-oppforinger li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0}
 footer{color:var(--muted);font-size:15px;margin-top:40px}
-@media(max-width:700px){.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}h1{font-size:27px}body{font-size:17px}.tekstbody{font-size:18px}}
+a,.fulltekst,.tekstbody,.treff,.ingress,article h2,.temaliste-oppforinger li{overflow-wrap:anywhere}
+.controls>*{min-width:0}
+.controls input,.controls select{width:100%;box-sizing:border-box}
+.omarkivet>summary{display:none}
+.temaer>summary{font-size:24px;font-weight:700;color:var(--text);margin:18px 0 6px}
+.temaer>summary h2{display:inline;font-size:24px;margin:0}
+@media(max-width:700px){
+main{display:flex;flex-direction:column;padding:16px 14px 48px}
+.topbar{order:0}.controls{order:1}.omarkivet{order:2}.stats{order:3}.temaer{order:4}
+#temanote{order:5}#count{order:6}#list{order:7}#more{order:8}footer{order:9}
+.controls{grid-template-columns:1fr 1fr;margin:10px 0 4px}
+.controls input{grid-column:1/-1}
+h1{font-size:26px}body{font-size:17px}.tekstbody{font-size:18px}
+#morkmodus{padding:6px 10px;font-size:14px}
+.omarkivet{margin:6px 0 0}
+.omarkivet>summary{display:block;font-size:15px}
+.omarkivet .sub{font-size:16px;margin:6px 0}
+.stats{gap:0;margin:8px 0 2px;font-size:15px;color:var(--muted)}
+.stat{background:none;border:0;border-radius:0;padding:0}
+.stat:not(:last-child)::after{content:" ·\\00a0"}
+.temaer{margin:0}
+#temanote:empty{display:none}
+#count{margin:8px 0}
+.temaer>summary{font-size:19px;margin:8px 0 4px;padding:8px 0}
+.temaer>summary h2{font-size:19px}
+a.badge,.themebtn{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:8px 12px}
+.deling a,.deling button{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:8px 16px}
+article{padding:14px}
+article h2{font-size:20px}
+}
 """
 
 FELLES_JS = """(function(){
@@ -370,11 +399,11 @@ def main():
                  extra=f'<script type="application/ld+json">{ld}</script>\n')
     index += f"""<body><main>
 <div class="topbar"><h1>Atferdsviter</h1><button type="button" id="morkmodus">🌙 Mørk modus</button></div>
-<p class="sub">{AUTHOR}s atferdsanalytiske tekster fra Facebook, 2010–2026. Der hele teksten er hentet, kan den leses her og på egen side med fast lenke; lenken til originalen på Facebook står alltid ved. Oppføringer merket «Fulltekst kommer» har foreløpig bare tittel, dato og lenke. Nye innlegg legges til hver dag.</p>
+<details class="omarkivet" open><summary>Om arkivet</summary><p class="sub">{AUTHOR}s atferdsanalytiske tekster fra Facebook, 2010–2026. Der hele teksten er hentet, kan den leses her og på egen side med fast lenke; lenken til originalen på Facebook står alltid ved. Oppføringer merket «Fulltekst kommer» har foreløpig bare tittel, dato og lenke. Nye innlegg legges til hver dag.</p></details>
 <div class="stats">{stats}</div>
-<h2>Temaer</h2>
-<div class="temaliste">{tema_links}</div>
-<div class="controls"><input id="q" aria-label="Søk" placeholder="Søk i tittel, tema, oppsummering eller hele teksten"><select id="theme" aria-label="Tema"><option value="">Alle temaer</option></select><select id="year" aria-label="År"><option value="">Alle år</option></select><select id="source" aria-label="Kilde"><option value="">Profil og grupper</option><option>Profil</option><option>Gruppe</option></select><select id="rel" aria-label="Relevans"><option value="">All relevans</option><option>kjerne</option><option>grensetilfelle</option><option>uklar</option></select><button type="button" id="reset">Nullstill</button></div>
+<details class="temaer" open><summary><h2>Temaer</h2></summary>
+<div class="temaliste">{tema_links}</div></details>
+<div class="controls"><input id="q" aria-label="Søk i tittel, tema, oppsummering eller hele teksten" placeholder="Søk i arkivet …"><select id="theme" aria-label="Tema"><option value="">Alle temaer</option></select><select id="year" aria-label="År"><option value="">Alle år</option></select><select id="source" aria-label="Kilde"><option value="">Profil og grupper</option><option>Profil</option><option>Gruppe</option></select><select id="rel" aria-label="Relevans"><option value="">All relevans</option><option>kjerne</option><option>grensetilfelle</option><option>uklar</option></select><button type="button" id="reset">Nullstill</button></div>
 <p class="note" id="temanote"></p>
 <p id="count"></p><section id="list"></section><button type="button" id="more">Vis flere</button>
 <footer>Tekster av {AUTHOR}. Temaene er satt med nøkkelordmatching; en oppføring kan ha flere temaer.</footer>
@@ -406,6 +435,7 @@ const THEME_SLUG={json.dumps(theme_slug, ensure_ascii=False)};
 
 
 ARKIV_JS = r"""
+if(matchMedia('(max-width:700px)').matches)for(const d of document.querySelectorAll('.omarkivet,.temaer'))d.removeAttribute('open');
 const NYESTE=new Set(D.map((x,i)=>[x,i]).sort((a,b)=>b[0].date.localeCompare(a[0].date)||a[1]-b[1]).slice(0,10).map(p=>p[0]));
 let shown=100, single=null;
 const $=id=>document.getElementById(id);
