@@ -199,7 +199,7 @@ def bilde_note(d):
         slag = "video" if "video" in t else "bilde"
         tekst = (b.get("media_summary") or b.get("media_ocr") or "").strip()
         if tekst:
-            deler.append(f'<div class="ingress"><strong>Tekst i {slag}et '
+            deler.append(f'<div class="ingress"><strong>Tekst i {"bildet" if slag == "bilde" else "videoen"} '
                          f'(maskinlest):</strong> {esc(tekst)}</div>')
         else:
             deler.append(f'<p class="note">Innlegget hadde {slag} på Facebook; '
