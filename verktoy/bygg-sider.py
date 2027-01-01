@@ -344,6 +344,27 @@ def main():
         "author": {"@type": "Person", "name": AUTHOR},
         "description": desc,
     }, ensure_ascii=False)
+    # Arkivdata i egne JS-filer (index.html alene blir for stor å pushe
+    # via GitHub-connectoren når fulltekstene er mange).
+    (out / "arkivdata").mkdir(parents=True, exist_ok=True)
+    chunks, cur, cur_size = [], [], 0
+    for d in D:
+        n = len(json.dumps(d, ensure_ascii=False).encode("utf-8")) + 1
+        if cur and cur_size + n > 3_000_000:
+            chunks.append(cur); cur, cur_size = [], 0
+        cur.append(d); cur_size += n
+    if cur:
+        chunks.append(cur)
+    for i, ch in enumerate(chunks, 1):
+        (out / "arkivdata" / f"arkiv-{i}.js").write_text(
+            f"window.__ARKIV{i}=" + json.dumps(ch, ensure_ascii=False) + ";\n",
+            encoding="utf-8")
+    arkivdata_scripts = "".join(
+        f'<script src="/arkivdata/arkiv-{i}.js"></script>\n'
+        for i in range(1, len(chunks) + 1))
+    arkivdata_expr = "[" + ",".join(
+        f"...window.__ARKIV{i}" for i in range(1, len(chunks) + 1)) + "]"
+
     index = head("Atferdsviter – Arild Karlsens tekster", desc, BASE + "/",
                  extra=f'<script type="application/ld+json">{ld}</script>\n')
     index += f"""<body><main>
@@ -357,7 +378,8 @@ def main():
 <p id="count"></p><section id="list"></section><button type="button" id="more">Vis flere</button>
 <footer>Tekster av {AUTHOR}. Temaene er satt med nøkkelordmatching; en oppføring kan ha flere temaer.</footer>
 </main>
-<script>const D={json.dumps(D, ensure_ascii=False)};
+{arkivdata_scripts}
+<script>const D={arkivdata_expr};
 const THEME_SLUG={json.dumps(theme_slug, ensure_ascii=False)};
 {ARKIV_JS}
 </script></body></html>"""
