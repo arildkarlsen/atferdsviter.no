@@ -216,6 +216,8 @@ button.lik[aria-pressed=true]{background:var(--accent);color:var(--bg);font-weig
 .toppti li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:8px 0;font-size:18px}
 .toppti .plass{color:var(--accent);font-weight:800;margin-right:8px}
 .toppti p{margin:6px 0 2px;font-size:16px;color:var(--muted)}
+.sammendrag-etikett{color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.toppti .leshele{margin:8px 0 2px;font-size:16px}
 .temaliste-oppforinger button.lik{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:2px 12px;font-size:14px;cursor:pointer;margin-left:8px}
 .temaliste-oppforinger button.lik[aria-pressed=true]{background:var(--accent);color:var(--bg);font-weight:700}
 .tekstbody{font-size:19px;line-height:1.75}
@@ -287,7 +289,8 @@ function lastToppTi(){var el=document.getElementById('toppti');if(!el)return;
    return '<li><span class="plass">'+(i+1)+'.</span><a href="/tekst/'+r.slug+'.html">'
     +t[r.slug][0].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</a> '
     +'<span class="meta">'+t[r.slug][1]+'</span>'
-    +(sm?'<p>'+sm.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</p>':'')
+    +(sm?'<p><strong class="sammendrag-etikett">Sammendrag:</strong> '+sm.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</p>':'')
+    +'<p class="leshele"><a href="/tekst/'+r.slug+'.html">Les hele teksten →</a></p>'
     +'</li>';}).join('');
   el.innerHTML=html||'<li>Ingen tekster ennå.</li>';})
  .catch(function(){el.innerHTML='<li>Listen kunne ikke lastes.</li>';});}
@@ -681,7 +684,7 @@ function render(){
     const fastAbs='https://atferdsviter.no'+fast;
     return `<article id="oppforing-${x.slug}"><div class="meta">${NYESTE.has(x)?'<span class="badge ny">Ny</span> ':''}${ndato(x.date)}${x.text?' · '+x._min+' min lesetid':''}</div>`
     +`<h2>${x.text?'<a href="'+fast+'">'+esc(x.title)+'</a>':esc(x.title)}</h2>`
-    +(sm?`<p>${esc(sm)}</p>`:'')
+    +(sm?`<p><strong class="sammendrag-etikett">Sammendrag:</strong> ${esc(sm)}</p>`:'')
     +excerpt(x,r.matched)
     +(x.text?`<details><summary>Les hele teksten</summary><div class="fulltekst">${esc(x.text)}</div></details>`
             :'<p class="kommer">Fulltekst kommer – foreløpig bare tittel, dato og lenke.</p>')

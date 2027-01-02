@@ -44,7 +44,8 @@ function lastToppTi(){var el=document.getElementById('toppti');if(!el)return;
    return '<li><span class="plass">'+(i+1)+'.</span><a href="/tekst/'+r.slug+'.html">'
     +t[r.slug][0].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</a> '
     +'<span class="meta">'+t[r.slug][1]+'</span>'
-    +(sm?'<p>'+sm.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</p>':'')
+    +(sm?'<p><strong class="sammendrag-etikett">Sammendrag:</strong> '+sm.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</p>':'')
+    +'<p class="leshele"><a href="/tekst/'+r.slug+'.html">Les hele teksten →</a></p>'
     +'</li>';}).join('');
   el.innerHTML=html||'<li>Ingen tekster ennå.</li>';})
  .catch(function(){el.innerHTML='<li>Listen kunne ikke lastes.</li>';});}

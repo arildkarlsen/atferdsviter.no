@@ -133,7 +133,7 @@ function render(){
     const fastAbs='https://atferdsviter.no'+fast;
     return `<article id="oppforing-${x.slug}"><div class="meta">${NYESTE.has(x)?'<span class="badge ny">Ny</span> ':''}${ndato(x.date)}${x.text?' · '+x._min+' min lesetid':''}</div>`
     +`<h2>${x.text?'<a href="'+fast+'">'+esc(x.title)+'</a>':esc(x.title)}</h2>`
-    +(sm?`<p>${esc(sm)}</p>`:'')
+    +(sm?`<p><strong class="sammendrag-etikett">Sammendrag:</strong> ${esc(sm)}</p>`:'')
     +excerpt(x,r.matched)
     +(x.text?`<details><summary>Les hele teksten</summary><div class="fulltekst">${esc(x.text)}</div></details>`
             :'<p class="kommer">Fulltekst kommer – foreløpig bare tittel, dato og lenke.</p>')

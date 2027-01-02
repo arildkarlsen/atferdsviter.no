@@ -45,6 +45,8 @@ button.lik[aria-pressed=true]{background:var(--accent);color:var(--bg);font-weig
 .toppti li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:8px 0;font-size:18px}
 .toppti .plass{color:var(--accent);font-weight:800;margin-right:8px}
 .toppti p{margin:6px 0 2px;font-size:16px;color:var(--muted)}
+.sammendrag-etikett{color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.toppti .leshele{margin:8px 0 2px;font-size:16px}
 .temaliste-oppforinger button.lik{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:2px 12px;font-size:14px;cursor:pointer;margin-left:8px}
 .temaliste-oppforinger button.lik[aria-pressed=true]{background:var(--accent);color:var(--bg);font-weight:700}
 .tekstbody{font-size:19px;line-height:1.75}
