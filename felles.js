@@ -40,9 +40,12 @@ function lastToppTi(){var el=document.getElementById('toppti');if(!el)return;
  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
  .then(function(rader){var t=window.__TITLER||{};
   var html=rader.filter(function(r){return t[r.slug]}).map(function(r,i){
+   var sm=t[r.slug][2]||'';
    return '<li><span class="plass">'+(i+1)+'.</span><a href="/tekst/'+r.slug+'.html">'
     +t[r.slug][0].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</a> '
-    +'<span class="meta">'+t[r.slug][1]+'</span></li>';}).join('');
+    +'<span class="meta">'+t[r.slug][1]+'</span>'
+    +(sm?'<p>'+sm.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</p>':'')
+    +'</li>';}).join('');
   el.innerHTML=html||'<li>Ingen tekster ennå.</li>';})
  .catch(function(){el.innerHTML='<li>Listen kunne ikke lastes.</li>';});}
 document.addEventListener('DOMContentLoaded',function(){window.__likInit();lastToppTi();});

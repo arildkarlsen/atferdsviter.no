@@ -101,6 +101,44 @@ def utdrag(entry, maxlen=180):
     return src[:maxlen].rsplit(" ", 1)[0] + "…"
 
 
+def _rydd_tekst(s):
+    s = re.sub(r"@\[\d+:\d+:([^\]]+)\]", r"\1", s or "")
+    return re.sub(r"\s+", " ", s.replace("**", "")).strip()
+
+
+def _kutt(s, maxlen):
+    if len(s) <= maxlen:
+        return s
+    k = s[:maxlen]
+    i = k.rfind(" ")
+    return (k[:i] if i > 40 else k) + "…"
+
+
+def sammendrag(entry):
+    """Samme logikk som sammendrag() i arkiv-JS-en (arkivkortene)."""
+    if (entry.get("summary") or "").strip():
+        return _rydd_tekst(entry["summary"])
+    if not entry.get("text"):
+        return ""
+    tekst = _rydd_tekst(entry["text"])
+    tittel = _rydd_tekst(entry.get("title", ""))
+    avkortet = tittel.endswith("…")
+    tittel_ren = tittel.rstrip("…").strip()
+    if tittel_ren and tekst.lower().startswith(tittel_ren.lower()):
+        rest = tekst[len(tittel_ren):].strip()
+        if avkortet:
+            i = rest.find(" ")
+            rest = rest[i + 1:] if i >= 0 else ""
+            if len(rest) >= 80:
+                return "… " + _kutt(rest, 260)
+        elif len(rest) >= 80:
+            return _kutt(re.sub(r"^[.,;:!?]\s*", "", rest), 260)
+        if len(tekst) <= len(tittel_ren) + 2:
+            return ""
+        return _kutt(tekst, 260)
+    return _kutt(tekst, 260)
+
+
 def paragraphs(text):
     parts = re.split(r"\n\s*\n", (text or "").strip())
     out = []
@@ -157,6 +195,7 @@ button.lik[aria-pressed=true]{background:var(--accent);color:var(--bg);font-weig
 .toppti{list-style:none;padding:0;counter-reset:tt}
 .toppti li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:8px 0;font-size:18px}
 .toppti .plass{color:var(--accent);font-weight:800;margin-right:8px}
+.toppti p{margin:6px 0 2px;font-size:16px;color:var(--muted)}
 .temaliste-oppforinger button.lik{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:2px 12px;font-size:14px;cursor:pointer;margin-left:8px}
 .temaliste-oppforinger button.lik[aria-pressed=true]{background:var(--accent);color:var(--bg);font-weight:700}
 .tekstbody{font-size:19px;line-height:1.75}
@@ -224,9 +263,12 @@ function lastToppTi(){var el=document.getElementById('toppti');if(!el)return;
  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
  .then(function(rader){var t=window.__TITLER||{};
   var html=rader.filter(function(r){return t[r.slug]}).map(function(r,i){
+   var sm=t[r.slug][2]||'';
    return '<li><span class="plass">'+(i+1)+'.</span><a href="/tekst/'+r.slug+'.html">'
     +t[r.slug][0].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</a> '
-    +'<span class="meta">'+t[r.slug][1]+'</span></li>';}).join('');
+    +'<span class="meta">'+t[r.slug][1]+'</span>'
+    +(sm?'<p>'+sm.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</p>':'')
+    +'</li>';}).join('');
   el.innerHTML=html||'<li>Ingen tekster ennå.</li>';})
  .catch(function(){el.innerHTML='<li>Listen kunne ikke lastes.</li>';});}
 document.addEventListener('DOMContentLoaded',function(){window.__likInit();lastToppTi();});
@@ -460,7 +502,8 @@ const THEME_SLUG={json.dumps(theme_slug, ensure_ascii=False)};
     (out / "index.html").write_text(index, encoding="utf-8")
 
     # ---- De beste tekstene (skjult rangering; ingen tall i HTML) ----
-    titler = {d["slug"]: [d["title"][:110], norsk_dato(d["date"])] for d in full}
+    titler = {d["slug"]: [d["title"][:110], norsk_dato(d["date"]),
+                          sammendrag(d)] for d in full}
     tt_url = f"{BASE}/topp-ti.html"
     tt = head("De beste tekstene – Atferdsviter", "De beste tekstene fra arkivet.", tt_url)
     tt += f"""<body><main>
