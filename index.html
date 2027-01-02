@@ -80,7 +80,7 @@ function search(q){
 function esc(s){const d=document.createElement('div');d.textContent=s||'';return d.innerHTML}
 const MANEDER=['jan.','feb.','mars','apr.','mai','juni','juli','aug.','sep.','okt.','nov.','des.'];
 function ndato(iso){const p=(iso||'').split('-');return p.length===3?parseInt(p[2],10)+'. '+MANEDER[parseInt(p[1],10)-1]+' '+p[0]:iso}
-function ryddTekst(s){return (s||'').replace(/@\[\d+:\d+:([^\]]+)\]/g,'$1').replace(/\*\*/g,'').replace(/\s+/g,' ').trim();}
+function ryddTekst(s){return (s||'').replace(/@\[\d+(?::\d+)?:((?:\\.|[^\]])+)\]/g,(m,n)=>n.replace(/\\:/g,':').replace(/\\\]/g,']')).replace(/\*\*/g,'').replace(/\s+/g,' ').trim();}
 function kutt(s,max){if(s.length<=max)return s;const k=s.slice(0,max);const i=k.lastIndexOf(' ');return (i>40?k.slice(0,i):k)+'…';}
 function sammendrag(x){
   if(x.poeng&&x.poeng.trim())return ryddTekst(x.poeng);
