@@ -17,7 +17,7 @@
 <script data-goatcounter="https://atferdsviter.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head><body><main>
 <div class="topbar"><h1>Atferdsviter</h1><button type="button" id="morkmodus">🌙 Mørk modus</button></div>
-<details class="omarkivet" open><summary>Om arkivet</summary><p class="sub">Arild Walter Gladmann Karlsens atferdsanalytiske tekster fra Facebook, 2010–2026. Der hele teksten er hentet, kan den leses her og på egen side med fast lenke; lenken til originalen på Facebook står alltid ved. Oppføringer merket «Fulltekst kommer» har foreløpig bare tittel, dato og lenke. Nye innlegg legges til hver dag.</p></details>
+<details class="omarkivet" open><summary>Om arkivet</summary><p class="sub">Arild Walter Gladmann Karlsens atferdsanalytiske tekster fra Facebook, 2010–2026. Der hele teksten er hentet, kan den leses her; lenken til originalen på Facebook står alltid ved. Oppføringer uten hele teksten har foreløpig bare tittel, dato og lenke. Nye innlegg legges til hver dag.</p></details>
 <div class="stats"><div class="stat"><strong>3903</strong> oppføringer</div><div class="stat"><strong>3285</strong> med hele teksten</div><div class="stat"><strong>2010–2026</strong></div><div class="stat"><strong>261</strong> fra profilen</div><div class="stat"><strong>3642</strong> fra grupper</div></div>
 <details class="temaer" open><summary><h2>Temaer</h2></summary>
 <div class="temaliste"><a class="badge" href="/tema/skinner-og-atferdsanalyse.html">Skinner og atferdsanalyse (1669)</a><a class="badge" href="/tema/forsterkning.html">Forsterkning (1381)</a><a class="badge" href="/tema/psykiatri-og-diagnoser.html">Psykiatri og diagnoser (1341)</a><a class="badge" href="/tema/sinn-og-folelser.html">Sinn og følelser (1277)</a><a class="badge" href="/tema/barn-og-barnevern.html">Barn og barnevern (1033)</a><a class="badge" href="/tema/verbal-atferd-og-sprak.html">Verbal atferd og språk (1014)</a><a class="badge" href="/tema/straff-og-tvang.html">Straff og tvang (844)</a><a class="badge" href="/tema/politikk-og-samfunn.html">Politikk og samfunn (778)</a><a class="badge" href="/tema/skole-og-undervisning.html">Skole og undervisning (777)</a><a class="badge" href="/tema/religion-og-overtro.html">Religion og overtro (762)</a><a class="badge" href="/tema/teknologi-og-ki.html">Teknologi og KI (608)</a><a class="badge" href="/tema/rus-og-avhengighet.html">Rus og avhengighet (423)</a><a class="badge" href="/tema/autisme-og-utviklingshemming.html">Autisme og utviklingshemming (286)</a><a class="badge" href="/tema/motstandstrening.html">Motstandstrening (266)</a></div></details>
@@ -76,6 +76,8 @@ function search(q){
   res.sort((a,b)=>b.score-a.score||b.x.date.localeCompare(a.x.date));
   return res;}
 function esc(s){const d=document.createElement('div');d.textContent=s||'';return d.innerHTML}
+const MANEDER=['jan.','feb.','mars','apr.','mai','juni','juli','aug.','sep.','okt.','nov.','des.'];
+function ndato(iso){const p=(iso||'').split('-');return p.length===3?parseInt(p[2],10)+'. '+MANEDER[parseInt(p[1],10)-1]+' '+p[0]:iso}
 function excerpt(x,matched){
   if(!matched)return '';
   if(!x.text)return '';
@@ -99,24 +101,22 @@ function filtered(){
     &&(!yr||r.x.date.startsWith(yr))&&(!so||r.x.source===so)&&(!rl||r.x.rel===rl));}
 function render(){
   const f=filtered();
-  $('count').textContent=single?'Viser én oppføring (fast lenke). Trykk Nullstill for hele arkivet.'
+  $('count').textContent=single?'Viser én oppføring. Trykk Nullstill for hele arkivet.'
     :'Viser '+Math.min(shown,f.length)+' av '+f.length+' oppføringer';
   const th=$('theme').value;
   $('temanote').innerHTML=(th&&THEME_SLUG[th])?'<a href="/tema/'+THEME_SLUG[th]+'.html">Les om temaet '+esc(th)+' →</a>':'';
   $('list').innerHTML=f.slice(0,shown).map(r=>{const x=r.x;
     const fast=x.text?'/tekst/'+x.slug+'.html':'/#oppforing-'+x.slug;
     const fastAbs='https://atferdsviter.no'+fast;
-    return `<article id="oppforing-${x.slug}"><div class="meta">${NYESTE.has(x)?'<span class="badge ny">Ny</span> ':''}${x.date}${x.text?' · '+x._min+' min lesetid':''}</div>`
+    return `<article id="oppforing-${x.slug}"><div class="meta">${NYESTE.has(x)?'<span class="badge ny">Ny</span> ':''}${ndato(x.date)}${x.text?' · '+x._min+' min lesetid':''}</div>`
     +`<h2>${x.text?'<a href="'+fast+'">'+esc(x.title)+'</a>':esc(x.title)}</h2>`
-    +`<p><span class="badge">${esc(x.source)}${x.group?' · '+esc(x.group):''}</span><span class="badge">${esc(x.type)}</span><span class="badge">${esc(x.rel)}</span>${x.text?'<span class="badge">Hele teksten</span>':''}</p>`
     +(x.summary?`<p>${esc(x.summary)}</p>`:'')
     +excerpt(x,r.matched)
-    +((x.themes||[]).length?`<p>${x.themes.map(t=>`<a class="badge" href="/tema/${THEME_SLUG[t]}.html" title="Tema-side">${esc(t)}</a>`).join('')}</p>`:'')
     +(x.text?`<details><summary>Les hele teksten</summary><div class="fulltekst">${esc(x.text)}</div></details>`
             :'<p class="kommer">Fulltekst kommer – foreløpig bare tittel, dato og lenke.</p>')
-    +`<p>${x.text?'<a href="'+fast+'">Egen side med fast lenke →</a> · ':''}<a href="${x.link}" target="_blank" rel="noopener">Originalen på Facebook →</a></p>`
-    +`<div class="deling"><button type="button" data-kopier="${fastAbs}">Kopier lenke</button>`
-    +`<a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(fastAbs)}" target="_blank" rel="noopener">Del på Facebook</a></div>`
+    +((x.themes||[]).length?`<p>${x.themes.map(t=>`<a class="badge" href="/tema/${THEME_SLUG[t]}.html" title="Tema-side">${esc(t)}</a>`).join('')}</p>`:'')
+    +`<p><a href="${x.link}" target="_blank" rel="noopener">Originalen på Facebook →</a></p>`
+    +`<div class="deling"><button type="button" data-kopier="${fastAbs}">Kopier lenke</button></div>`
     +`</article>`;}).join('');
   $('more').style.display=shown<f.length?'':'none';}
 for(const id of ['q','theme','year','source','rel'])$(id).addEventListener('input',()=>{single=null;shown=100;render()});

@@ -80,6 +80,19 @@ def lesetid(text):
     return max(1, round(words / 200))
 
 
+MANEDER = ["jan.", "feb.", "mars", "apr.", "mai", "juni", "juli",
+           "aug.", "sep.", "okt.", "nov.", "des."]
+
+
+def norsk_dato(iso):
+    """2026-12-31 -> 31. des. 2026 (bare visning; dataene er ISO)."""
+    try:
+        a, m, d = iso.split("-")
+        return f"{int(d)}. {MANEDER[int(m) - 1]} {a}"
+    except Exception:
+        return iso or ""
+
+
 def utdrag(entry, maxlen=180):
     src = (entry.get("summary") or entry.get("text") or "").replace("\n", " ")
     src = re.sub(r"\s+", " ", src).strip()
@@ -209,12 +222,8 @@ def head(title, desc, canonical, og_type="website", extra=""):
 
 
 def deling(url, title):
-    from urllib.parse import quote
-    return f"""<div class="deling"><span>Del:</span>
-<button type="button" data-kopier="{esc(url)}">Kopier lenke</button>
-<a href="https://www.facebook.com/sharer/sharer.php?u={quote(url, safe='')}" target="_blank" rel="noopener">Facebook</a>
-<a href="mailto:?subject={quote(title)}&amp;body={quote(url)}">E-post</a>
-<button type="button" data-del="{esc(url)}">Del …</button></div>"""
+    return f"""<div class="deling">
+<button type="button" data-kopier="{esc(url)}">Kopier lenke</button></div>"""
 
 
 def bilde_note(d):
@@ -294,7 +303,7 @@ def main():
         related_html = ""
         if related:
             items = "".join(
-                f'<li><span class="meta">{x["date"]}</span> '
+                f'<li><span class="meta">{norsk_dato(x["date"])}</span> '
                 f'<a href="/tekst/{x["slug"]}.html">{esc(x["title"])}</a></li>'
                 for x in related)
             related_html = (f'<h2>Andre tekster om {esc(d["themes"][0])}</h2>'
@@ -312,19 +321,19 @@ def main():
         page += f"""<body><main>
 <div class="topbar"><nav><a href="/">← Arkivet</a></nav><button type="button" id="morkmodus">🌙 Mørk modus</button></div>
 <article>
-<div class="meta">{d['date']} · {esc(d['source'])}{(' · ' + esc(d['group'])) if d.get('group') else ''} · {lesetid(d['text'])} min lesetid</div>
+<div class="meta">{norsk_dato(d['date'])} · {lesetid(d['text'])} min lesetid</div>
 <h1>{esc(d['title'])}</h1>
-<p>{tema_badges}</p>
 {('<div class="ingress"><strong>Om teksten:</strong> ' + esc(d['summary']) + '</div>') if d.get('summary') else ''}
 {bilde_note(d)}
 <div class="tekstbody">
 {paragraphs(d['text'])}
 </div>
+{('<p>' + tema_badges + '</p>') if tema_badges else ''}
 <p><a href="{esc(d['link'])}" target="_blank" rel="noopener">Originalen på Facebook →</a></p>
 {deling(url, d['title'])}
 </article>
 {related_html}
-<footer>Tekst av {AUTHOR}, først publisert på Facebook {d['date']}. <a href="/">Tilbake til arkivet</a></footer>
+<footer>Tekst av {AUTHOR}, først publisert på Facebook {norsk_dato(d['date'])}. <a href="/">Tilbake til arkivet</a></footer>
 </main></body></html>"""
         (out / "tekst" / f"{d['slug']}.html").write_text(page, encoding="utf-8")
 
@@ -337,11 +346,11 @@ def main():
         for d in by_theme[t]:
             if d.get("text"):
                 link = f"/tekst/{d['slug']}.html"
-                badge = f'<span class="badge">Hele teksten · {lesetid(d["text"])} min</span>'
+                badge = f'<span class="meta">· {lesetid(d["text"])} min lesetid</span>'
             else:
                 link = f"/#oppforing-{d['slug']}"
                 badge = '<span class="badge">Fulltekst kommer</span>'
-            items.append(f'<li><span class="meta">{d["date"]}</span> '
+            items.append(f'<li><span class="meta">{norsk_dato(d["date"])}</span> '
                          f'<a href="{link}">{esc(d["title"])}</a> {badge}</li>')
         page = head(f"{t} – Arild Karlsens tekster – Atferdsviter", desc, url)
         page += f"""<body><main>
@@ -400,7 +409,7 @@ def main():
                  extra=f'<script type="application/ld+json">{ld}</script>\n')
     index += f"""<body><main>
 <div class="topbar"><h1>Atferdsviter</h1><button type="button" id="morkmodus">🌙 Mørk modus</button></div>
-<details class="omarkivet" open><summary>Om arkivet</summary><p class="sub">{AUTHOR}s atferdsanalytiske tekster fra Facebook, 2010–2026. Der hele teksten er hentet, kan den leses her og på egen side med fast lenke; lenken til originalen på Facebook står alltid ved. Oppføringer merket «Fulltekst kommer» har foreløpig bare tittel, dato og lenke. Nye innlegg legges til hver dag.</p></details>
+<details class="omarkivet" open><summary>Om arkivet</summary><p class="sub">{AUTHOR}s atferdsanalytiske tekster fra Facebook, 2010–2026. Der hele teksten er hentet, kan den leses her; lenken til originalen på Facebook står alltid ved. Oppføringer uten hele teksten har foreløpig bare tittel, dato og lenke. Nye innlegg legges til hver dag.</p></details>
 <div class="stats">{stats}</div>
 <details class="temaer" open><summary><h2>Temaer</h2></summary>
 <div class="temaliste">{tema_links}</div></details>
@@ -479,6 +488,8 @@ function search(q){
   res.sort((a,b)=>b.score-a.score||b.x.date.localeCompare(a.x.date));
   return res;}
 function esc(s){const d=document.createElement('div');d.textContent=s||'';return d.innerHTML}
+const MANEDER=['jan.','feb.','mars','apr.','mai','juni','juli','aug.','sep.','okt.','nov.','des.'];
+function ndato(iso){const p=(iso||'').split('-');return p.length===3?parseInt(p[2],10)+'. '+MANEDER[parseInt(p[1],10)-1]+' '+p[0]:iso}
 function excerpt(x,matched){
   if(!matched)return '';
   if(!x.text)return '';
@@ -502,24 +513,22 @@ function filtered(){
     &&(!yr||r.x.date.startsWith(yr))&&(!so||r.x.source===so)&&(!rl||r.x.rel===rl));}
 function render(){
   const f=filtered();
-  $('count').textContent=single?'Viser én oppføring (fast lenke). Trykk Nullstill for hele arkivet.'
+  $('count').textContent=single?'Viser én oppføring. Trykk Nullstill for hele arkivet.'
     :'Viser '+Math.min(shown,f.length)+' av '+f.length+' oppføringer';
   const th=$('theme').value;
   $('temanote').innerHTML=(th&&THEME_SLUG[th])?'<a href="/tema/'+THEME_SLUG[th]+'.html">Les om temaet '+esc(th)+' →</a>':'';
   $('list').innerHTML=f.slice(0,shown).map(r=>{const x=r.x;
     const fast=x.text?'/tekst/'+x.slug+'.html':'/#oppforing-'+x.slug;
     const fastAbs='https://atferdsviter.no'+fast;
-    return `<article id="oppforing-${x.slug}"><div class="meta">${NYESTE.has(x)?'<span class="badge ny">Ny</span> ':''}${x.date}${x.text?' · '+x._min+' min lesetid':''}</div>`
+    return `<article id="oppforing-${x.slug}"><div class="meta">${NYESTE.has(x)?'<span class="badge ny">Ny</span> ':''}${ndato(x.date)}${x.text?' · '+x._min+' min lesetid':''}</div>`
     +`<h2>${x.text?'<a href="'+fast+'">'+esc(x.title)+'</a>':esc(x.title)}</h2>`
-    +`<p><span class="badge">${esc(x.source)}${x.group?' · '+esc(x.group):''}</span><span class="badge">${esc(x.type)}</span><span class="badge">${esc(x.rel)}</span>${x.text?'<span class="badge">Hele teksten</span>':''}</p>`
     +(x.summary?`<p>${esc(x.summary)}</p>`:'')
     +excerpt(x,r.matched)
-    +((x.themes||[]).length?`<p>${x.themes.map(t=>`<a class="badge" href="/tema/${THEME_SLUG[t]}.html" title="Tema-side">${esc(t)}</a>`).join('')}</p>`:'')
     +(x.text?`<details><summary>Les hele teksten</summary><div class="fulltekst">${esc(x.text)}</div></details>`
             :'<p class="kommer">Fulltekst kommer – foreløpig bare tittel, dato og lenke.</p>')
-    +`<p>${x.text?'<a href="'+fast+'">Egen side med fast lenke →</a> · ':''}<a href="${x.link}" target="_blank" rel="noopener">Originalen på Facebook →</a></p>`
-    +`<div class="deling"><button type="button" data-kopier="${fastAbs}">Kopier lenke</button>`
-    +`<a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(fastAbs)}" target="_blank" rel="noopener">Del på Facebook</a></div>`
+    +((x.themes||[]).length?`<p>${x.themes.map(t=>`<a class="badge" href="/tema/${THEME_SLUG[t]}.html" title="Tema-side">${esc(t)}</a>`).join('')}</p>`:'')
+    +`<p><a href="${x.link}" target="_blank" rel="noopener">Originalen på Facebook →</a></p>`
+    +`<div class="deling"><button type="button" data-kopier="${fastAbs}">Kopier lenke</button></div>`
     +`</article>`;}).join('');
   $('more').style.display=shown<f.length?'':'none';}
 for(const id of ['q','theme','year','source','rel'])$(id).addEventListener('input',()=>{single=null;shown=100;render()});
