@@ -39,7 +39,7 @@ window.__lydInit=function(){
   if(!('mediaSession' in navigator))return;
   try{navigator.mediaSession.metadata=new MediaMetadata({
    title:a.getAttribute('data-lyd-tittel')||document.title,
-   artist:'Arild Karlsen',album:'Atferdsviter'});}catch(e){}
+   artist:a.getAttribute('data-lyd-artist')||'Arild Karlsen',album:'Atferdsviter'});}catch(e){}
   function handler(navn,fn){try{navigator.mediaSession.setActionHandler(navn,fn);}catch(e){}}
   handler('play',function(){a.play();});
   handler('pause',function(){a.pause();});
@@ -81,7 +81,7 @@ function lastToppTi(){var el=document.getElementById('toppti');if(!el)return;
     +t[r.slug][0].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</a> '
     +'<span class="meta">'+t[r.slug][1]+'</span>'
     +(sm?'<p><strong class="sammendrag-etikett">Sammendrag:</strong> '+sm.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</p>':'')
-    +(lyd?'<div class="lyd"><p class="lyd-merking">'+(lyd.merking||'Arild leser teksten')+'</p><audio controls preload="none" data-lyd="'+lyd.fil+'" data-lyd-format="'+(lyd.format||'audio/mpeg')+'" data-lyd-tittel="'+t[r.slug][0].replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')+'"></audio></div>':'')
+    +(lyd?'<div class="lyd"><p class="lyd-merking">'+(lyd.merking||'Lytt til teksten')+'</p><audio controls preload="none" data-lyd="'+lyd.fil+'" data-lyd-format="'+(lyd.format||'audio/mpeg')+'" data-lyd-tittel="'+t[r.slug][0].replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')+'" data-lyd-artist="'+(lyd.artist||'Arild Karlsen').replace(/"/g,'&quot;')+'"></audio></div>':'')
     +'<p class="leshele"><a href="/tekst/'+r.slug+'.html">Les hele teksten →</a></p>'
     +'</li>';}).join('');
   el.innerHTML=html||'<li>Ingen tekster ennå.</li>';window.__lydInit();})
