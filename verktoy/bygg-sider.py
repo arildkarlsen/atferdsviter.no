@@ -101,8 +101,25 @@ def utdrag(entry, maxlen=180):
     return src[:maxlen].rsplit(" ", 1)[0] + "…"
 
 
+def fjern_mention(s):
+    """Facebook-mention-markup @[id:2048:Navn] (også @[id:Navn]) vises
+    som bare navnet. Navn kan inneholde escapet kolon (\\:)."""
+    if not isinstance(s, str):
+        return s
+    s = re.sub(r"@\[\d+(?::\d+)?:((?:\\.|[^\]])+)\]",
+               lambda m: m.group(1).replace("\\:", ":").replace("\\]", "]"),
+               s)
+    # Avkuttede titler kan slutte midt i markupen, uten lukkende ]:
+    # «… om @[100000791566812:2048:Burr…» -> «… om Burr…», og
+    # «… @[100003340044599:2048…» -> «… …» (bare avkuttingen står igjen).
+    s = re.sub(r"@\[\d+(?::\d+)?:([^\]\s…\d][^\]]*?)…(?=\s*$)",
+               lambda m: m.group(1).replace("\\:", ":") + "…", s)
+    s = re.sub(r"@\[\d+(?::\d*)?:?…(?=\s*$)", "…", s)
+    return s
+
+
 def _rydd_tekst(s):
-    s = re.sub(r"@\[\d+:\d+:([^\]]+)\]", r"\1", s or "")
+    s = fjern_mention(s or "")
     return re.sub(r"\s+", " ", s.replace("**", "")).strip()
 
 
@@ -336,6 +353,19 @@ def main():
     i = src.index("const D=") + len("const D=")
     D, _ = json.JSONDecoder().raw_decode(src[i:])
 
+    # Facebook-mention-markup (@[id:2048:Navn]) skal aldri vises:
+    # rens alle viste tekstfelt før noe bygges, så arkivdata, kort,
+    # tekstsider, tema-sider og beste-listen alle får bare navnet.
+    for d in D:
+        for felt in ("title", "summary", "text", "tema"):
+            if isinstance(d.get(felt), str):
+                d[felt] = fjern_mention(d[felt])
+        for b in d.get("images") or []:
+            if isinstance(b, dict):
+                for felt in ("media_summary", "media_ocr", "header_text", "alt"):
+                    if isinstance(b.get(felt), str):
+                        b[felt] = fjern_mention(b[felt])
+
     # Slugs for alle oppføringer (stabile: dato + tittel)
     # Temaer: klassifiser på nytt fra tittel/oppsummering/fulltekst,
     # behold eksisterende temaer (union) så ingen mister tema.
@@ -366,7 +396,7 @@ def main():
         poeng = json.loads(poeng_fil.read_text(encoding="utf-8"))
     for d in D:
         if poeng.get(d["slug"]):
-            d["poeng"] = poeng[d["slug"]]
+            d["poeng"] = fjern_mention(poeng[d["slug"]])
         else:
             d.pop("poeng", None)
 
@@ -598,7 +628,7 @@ function search(q){
 function esc(s){const d=document.createElement('div');d.textContent=s||'';return d.innerHTML}
 const MANEDER=['jan.','feb.','mars','apr.','mai','juni','juli','aug.','sep.','okt.','nov.','des.'];
 function ndato(iso){const p=(iso||'').split('-');return p.length===3?parseInt(p[2],10)+'. '+MANEDER[parseInt(p[1],10)-1]+' '+p[0]:iso}
-function ryddTekst(s){return (s||'').replace(/@\[\d+:\d+:([^\]]+)\]/g,'$1').replace(/\*\*/g,'').replace(/\s+/g,' ').trim();}
+function ryddTekst(s){return (s||'').replace(/@\[\d+(?::\d+)?:((?:\\.|[^\]])+)\]/g,(m,n)=>n.replace(/\\:/g,':').replace(/\\\]/g,']')).replace(/\*\*/g,'').replace(/\s+/g,' ').trim();}
 function kutt(s,max){if(s.length<=max)return s;const k=s.slice(0,max);const i=k.lastIndexOf(' ');return (i>40?k.slice(0,i):k)+'…';}
 function sammendrag(x){
   if(x.poeng&&x.poeng.trim())return ryddTekst(x.poeng);
