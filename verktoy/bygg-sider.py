@@ -126,7 +126,6 @@ a{color:var(--accent)}
 .sok input{width:100%;box-sizing:border-box}
 .knapper{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
 .knapper a,.knapper button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:8px 16px;font-size:16px;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
-.knapper a.hoved{background:var(--accent);color:var(--bg);font-weight:700;border-color:var(--accent)}
 .knapper button[aria-expanded=true]{background:var(--badge);font-weight:700}
 #temapanel{margin:4px 0 8px}
 .omarkivet{margin-top:28px}
@@ -445,7 +444,7 @@ def main():
     index += f"""<body><main>
 <div class="topbar"><h1>Atferdsviter</h1></div>
 <div class="sok"><input id="q" aria-label="Søk i tittel, tema, oppsummering eller hele teksten" placeholder="Søk i arkivet …"></div>
-<div class="knapper"><a class="hoved" href="/topp-ti.html">De beste tekstene</a><button type="button" id="temaknapp" aria-expanded="false" aria-controls="temapanel">Temaer</button><button type="button" id="filterknapp" aria-expanded="false" aria-controls="filterpanel">Filtrer</button></div>
+<div class="knapper"><a href="/topp-ti.html">De beste tekstene</a><button type="button" id="temaknapp" aria-expanded="false" aria-controls="temapanel">Temaer</button><button type="button" id="filterknapp" aria-expanded="false" aria-controls="filterpanel">Filtrer</button></div>
 <div id="temapanel" hidden><div class="temaliste">{tema_links}</div></div>
 <div id="filterpanel" hidden><div class="controls"><select id="theme" aria-label="Tema"><option value="">Alle temaer</option></select><select id="year" aria-label="År"><option value="">Alle år</option></select><select id="source" aria-label="Kilde"><option value="">Profil og grupper</option><option>Profil</option><option>Gruppe</option></select><select id="rel" aria-label="Relevans"><option value="">All relevans</option><option>kjerne</option><option>grensetilfelle</option><option>uklar</option></select><button type="button" id="reset">Nullstill</button></div></div>
 <p class="note" id="temanote"></p>
