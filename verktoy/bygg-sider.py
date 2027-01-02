@@ -218,6 +218,9 @@ button.lik[aria-pressed=true]{background:var(--accent);color:var(--bg);font-weig
 .toppti p{margin:6px 0 2px;font-size:16px;color:var(--muted)}
 .sammendrag-etikett{color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
 .toppti .leshele{margin:8px 0 2px;font-size:16px}
+.lyd{margin:12px 0}
+.lyd .lyd-merking{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);font-weight:700;margin:0 0 6px}
+.lyd audio{width:100%;max-width:480px;display:block}
 .temaliste-oppforinger button.lik{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:2px 12px;font-size:14px;cursor:pointer;margin-left:8px}
 .temaliste-oppforinger button.lik[aria-pressed=true]{background:var(--accent);color:var(--bg);font-weight:700}
 .tekstbody{font-size:19px;line-height:1.75}
@@ -277,6 +280,42 @@ function likKlikk(b){if(!LIK_URL||b.disabled)return;
  .then(function(pa){if(pa)sett.add(slug);else sett.delete(slug);lagreLikt(sett);likTilstand(b,!!pa);})
  .catch(function(){likTilstand(b,varPa);})
  .finally(function(){b.disabled=false;});}
+/* ---- Lydopptak: lagret base64 i repoet (connectoren pusher bare
+   UTF-8-tekst), dekodes til Blob i nettleseren ved avspilling ---- */
+window.__lydInit=function(){
+ function mediaSession(a){
+  if(!('mediaSession' in navigator))return;
+  try{navigator.mediaSession.metadata=new MediaMetadata({
+   title:a.getAttribute('data-lyd-tittel')||document.title,
+   artist:'Arild Karlsen',album:'Atferdsviter'});}catch(e){}
+  function handler(navn,fn){try{navigator.mediaSession.setActionHandler(navn,fn);}catch(e){}}
+  handler('play',function(){a.play();});
+  handler('pause',function(){a.pause();});
+  handler('seekbackward',function(d){a.currentTime=Math.max(0,a.currentTime-((d&&d.seekOffset)||10));});
+  handler('seekforward',function(d){a.currentTime=Math.min(a.duration||Infinity,a.currentTime+((d&&d.seekOffset)||10));});
+  handler('seekto',function(d){if(d&&d.seekTime!=null)a.currentTime=d.seekTime;});
+  function posisjon(){try{if(a.duration&&isFinite(a.duration))
+   navigator.mediaSession.setPositionState({duration:a.duration,
+    playbackRate:a.playbackRate||1,position:a.currentTime});}catch(e){}}
+  a.addEventListener('loadedmetadata',posisjon);
+  a.addEventListener('timeupdate',posisjon);
+  a.addEventListener('play',function(){try{navigator.mediaSession.playbackState='playing';}catch(e){}posisjon();});
+  a.addEventListener('pause',function(){try{navigator.mediaSession.playbackState='paused';}catch(e){}posisjon();});
+ }
+ document.querySelectorAll('audio[data-lyd]').forEach(function(a){
+  if(a.dataset.lydKlar)return;a.dataset.lydKlar='1';mediaSession(a);
+  var lastet=false;
+  function last(){if(lastet)return;lastet=true;
+   fetch(a.getAttribute('data-lyd')).then(function(r){return r.text()})
+   .then(function(b64){var bin=atob(b64.replace(/\\s/g,''));
+    var bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    a.src=URL.createObjectURL(new Blob([bytes],{type:a.getAttribute('data-lyd-format')||'audio/mpeg'}));
+    a.play().catch(function(){});})
+   .catch(function(){lastet=false;});}
+  a.addEventListener('play',function(e){if(!a.src){e.preventDefault();last();}});
+  a.addEventListener('click',function(){if(!a.src)last();});
+ });};
 function lastToppTi(){var el=document.getElementById('toppti');if(!el)return;
  if(!LIK_URL){el.innerHTML='<li>Listen er ikke klar ennå.</li>';return;}
  fetch(LIK_URL+'/rest/v1/rpc/topp_ti',{method:'POST',
@@ -285,16 +324,17 @@ function lastToppTi(){var el=document.getElementById('toppti');if(!el)return;
  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
  .then(function(rader){var t=window.__TITLER||{};
   var html=rader.filter(function(r){return t[r.slug]}).map(function(r,i){
-   var sm=t[r.slug][2]||'';
+   var sm=t[r.slug][2]||'';var lyd=t[r.slug][3]||null;
    return '<li><span class="plass">'+(i+1)+'.</span><a href="/tekst/'+r.slug+'.html">'
     +t[r.slug][0].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</a> '
     +'<span class="meta">'+t[r.slug][1]+'</span>'
     +(sm?'<p><strong class="sammendrag-etikett">Sammendrag:</strong> '+sm.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</p>':'')
+    +(lyd?'<div class="lyd"><p class="lyd-merking">'+(lyd.merking||'Arild leser teksten')+'</p><audio controls preload="none" data-lyd="'+lyd.fil+'" data-lyd-format="'+(lyd.format||'audio/mpeg')+'" data-lyd-tittel="'+t[r.slug][0].replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')+'"></audio></div>':'')
     +'<p class="leshele"><a href="/tekst/'+r.slug+'.html">Les hele teksten →</a></p>'
     +'</li>';}).join('');
-  el.innerHTML=html||'<li>Ingen tekster ennå.</li>';})
+  el.innerHTML=html||'<li>Ingen tekster ennå.</li>';window.__lydInit();})
  .catch(function(){el.innerHTML='<li>Listen kunne ikke lastes.</li>';});}
-document.addEventListener('DOMContentLoaded',function(){window.__likInit();lastToppTi();});
+document.addEventListener('DOMContentLoaded',function(){window.__likInit();window.__lydInit();lastToppTi();});
 })();
 """
 
@@ -326,6 +366,16 @@ def deling(url, title, slug=None):
            f'aria-pressed="false">👍 Lik</button>') if slug else ""
     return f"""<div class="deling">
 <button type="button" data-kopier="{esc(url)}">Kopier lenke</button>{lik}</div>"""
+
+
+def lyd_spiller(info, tittel=""):
+    if not info:
+        return ""
+    return (f'\n<div class="lyd"><p class="lyd-merking">'
+            f'{esc(info.get("merking") or "Arild leser teksten")}</p>'
+            f'<audio controls preload="none" data-lyd="{esc(info["fil"])}" '
+            f'data-lyd-format="{esc(info.get("format") or "audio/mpeg")}" '
+            f'data-lyd-tittel="{esc(tittel)}"></audio></div>')
 
 
 def bilde_note(d):
@@ -403,6 +453,16 @@ def main():
         else:
             d.pop("poeng", None)
 
+    # Lydopptak: slug -> {fil, format, merking} i data/lyd.json.
+    # Selve lydfilen ligger base64-kodet som tekst i lyd/ (GitHub-
+    # connectoren pusher bare UTF-8); spilleren i felles.js dekoder.
+    lyd_fil = out / "data" / "lyd.json"
+    lyd = {}
+    if lyd_fil.exists():
+        lyd = json.loads(lyd_fil.read_text(encoding="utf-8"))
+    for d in D:
+        d.pop("lyd", None)
+
     themes = Counter(t for d in D for t in d.get("themes", []))
     theme_slug = {t: slugify(t) for t in themes}
     by_theme = defaultdict(list)
@@ -449,7 +509,7 @@ def main():
 <div class="topbar"><nav><a href="/">← Arkivet</a></nav></div>
 <article>
 <div class="meta">{norsk_dato(d['date'])} · {lesetid(d['text'])} min lesetid</div>
-<h1>{esc(d['title'])}</h1>
+<h1>{esc(d['title'])}</h1>{lyd_spiller(lyd.get(d['slug']), d['title'])}
 {('<div class="ingress"><strong>Om teksten:</strong> ' + esc(d.get('poeng') or d['summary']) + '</div>') if (d.get('poeng') or d.get('summary')) else ''}
 {bilde_note(d)}
 <div class="tekstbody">
@@ -551,7 +611,7 @@ const THEME_SLUG={json.dumps(theme_slug, ensure_ascii=False)};
 
     # ---- De beste tekstene (skjult rangering; ingen tall i HTML) ----
     titler = {d["slug"]: [d["title"][:110], norsk_dato(d["date"]),
-                          sammendrag(d)] for d in full}
+                          sammendrag(d), lyd.get(d["slug"])] for d in full}
     tt_url = f"{BASE}/topp-ti.html"
     tt = head("De beste tekstene – Atferdsviter", "De beste tekstene fra arkivet.", tt_url)
     tt += f"""<body><main>

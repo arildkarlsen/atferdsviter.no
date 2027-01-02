@@ -32,6 +32,42 @@ function likKlikk(b){if(!LIK_URL||b.disabled)return;
  .then(function(pa){if(pa)sett.add(slug);else sett.delete(slug);lagreLikt(sett);likTilstand(b,!!pa);})
  .catch(function(){likTilstand(b,varPa);})
  .finally(function(){b.disabled=false;});}
+/* ---- Lydopptak: lagret base64 i repoet (connectoren pusher bare
+   UTF-8-tekst), dekodes til Blob i nettleseren ved avspilling ---- */
+window.__lydInit=function(){
+ function mediaSession(a){
+  if(!('mediaSession' in navigator))return;
+  try{navigator.mediaSession.metadata=new MediaMetadata({
+   title:a.getAttribute('data-lyd-tittel')||document.title,
+   artist:'Arild Karlsen',album:'Atferdsviter'});}catch(e){}
+  function handler(navn,fn){try{navigator.mediaSession.setActionHandler(navn,fn);}catch(e){}}
+  handler('play',function(){a.play();});
+  handler('pause',function(){a.pause();});
+  handler('seekbackward',function(d){a.currentTime=Math.max(0,a.currentTime-((d&&d.seekOffset)||10));});
+  handler('seekforward',function(d){a.currentTime=Math.min(a.duration||Infinity,a.currentTime+((d&&d.seekOffset)||10));});
+  handler('seekto',function(d){if(d&&d.seekTime!=null)a.currentTime=d.seekTime;});
+  function posisjon(){try{if(a.duration&&isFinite(a.duration))
+   navigator.mediaSession.setPositionState({duration:a.duration,
+    playbackRate:a.playbackRate||1,position:a.currentTime});}catch(e){}}
+  a.addEventListener('loadedmetadata',posisjon);
+  a.addEventListener('timeupdate',posisjon);
+  a.addEventListener('play',function(){try{navigator.mediaSession.playbackState='playing';}catch(e){}posisjon();});
+  a.addEventListener('pause',function(){try{navigator.mediaSession.playbackState='paused';}catch(e){}posisjon();});
+ }
+ document.querySelectorAll('audio[data-lyd]').forEach(function(a){
+  if(a.dataset.lydKlar)return;a.dataset.lydKlar='1';mediaSession(a);
+  var lastet=false;
+  function last(){if(lastet)return;lastet=true;
+   fetch(a.getAttribute('data-lyd')).then(function(r){return r.text()})
+   .then(function(b64){var bin=atob(b64.replace(/\s/g,''));
+    var bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    a.src=URL.createObjectURL(new Blob([bytes],{type:a.getAttribute('data-lyd-format')||'audio/mpeg'}));
+    a.play().catch(function(){});})
+   .catch(function(){lastet=false;});}
+  a.addEventListener('play',function(e){if(!a.src){e.preventDefault();last();}});
+  a.addEventListener('click',function(){if(!a.src)last();});
+ });};
 function lastToppTi(){var el=document.getElementById('toppti');if(!el)return;
  if(!LIK_URL){el.innerHTML='<li>Listen er ikke klar ennå.</li>';return;}
  fetch(LIK_URL+'/rest/v1/rpc/topp_ti',{method:'POST',
@@ -40,14 +76,15 @@ function lastToppTi(){var el=document.getElementById('toppti');if(!el)return;
  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
  .then(function(rader){var t=window.__TITLER||{};
   var html=rader.filter(function(r){return t[r.slug]}).map(function(r,i){
-   var sm=t[r.slug][2]||'';
+   var sm=t[r.slug][2]||'';var lyd=t[r.slug][3]||null;
    return '<li><span class="plass">'+(i+1)+'.</span><a href="/tekst/'+r.slug+'.html">'
     +t[r.slug][0].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</a> '
     +'<span class="meta">'+t[r.slug][1]+'</span>'
     +(sm?'<p><strong class="sammendrag-etikett">Sammendrag:</strong> '+sm.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</p>':'')
+    +(lyd?'<div class="lyd"><p class="lyd-merking">'+(lyd.merking||'Arild leser teksten')+'</p><audio controls preload="none" data-lyd="'+lyd.fil+'" data-lyd-format="'+(lyd.format||'audio/mpeg')+'" data-lyd-tittel="'+t[r.slug][0].replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')+'"></audio></div>':'')
     +'<p class="leshele"><a href="/tekst/'+r.slug+'.html">Les hele teksten →</a></p>'
     +'</li>';}).join('');
-  el.innerHTML=html||'<li>Ingen tekster ennå.</li>';})
+  el.innerHTML=html||'<li>Ingen tekster ennå.</li>';window.__lydInit();})
  .catch(function(){el.innerHTML='<li>Listen kunne ikke lastes.</li>';});}
-document.addEventListener('DOMContentLoaded',function(){window.__likInit();lastToppTi();});
+document.addEventListener('DOMContentLoaded',function(){window.__likInit();window.__lydInit();lastToppTi();});
 })();
