@@ -204,6 +204,7 @@ def head(title, desc, canonical, og_type="website", extra=""):
 {extra}{HEAD_TEMA_SCRIPT}
 <link rel="stylesheet" href="/stil.css">
 <script src="/felles.js" defer></script>
+<script data-goatcounter="https://atferdsviter.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>"""
 
 
