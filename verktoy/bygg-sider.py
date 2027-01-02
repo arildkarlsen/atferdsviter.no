@@ -121,7 +121,16 @@ a{color:var(--accent)}
 .sub{color:var(--muted)}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.controls{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;gap:8px;margin:16px 0}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:8px;margin:10px 0}
+.sok{margin:14px 0 10px}
+.sok input{width:100%;box-sizing:border-box}
+.knapper{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.knapper a,.knapper button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:8px 16px;font-size:16px;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
+.knapper a.hoved{background:var(--accent);color:var(--bg);font-weight:700;border-color:var(--accent)}
+.knapper button[aria-expanded=true]{background:var(--badge);font-weight:700}
+#temapanel{margin:4px 0 8px}
+.omarkivet{margin-top:28px}
+.omarkivet>summary{font-size:14px;color:var(--muted);font-weight:400}
 input,select,button{font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text)}
 button{cursor:pointer}
 article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
@@ -145,6 +154,12 @@ mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:3px}
 .temaliste{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .deling{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .deling a,.deling button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 14px;font-size:15px;text-decoration:none;cursor:pointer}
+button.lik[aria-pressed=true]{background:var(--accent);color:var(--bg);font-weight:700;border-color:var(--accent)}
+.toppti{list-style:none;padding:0;counter-reset:tt}
+.toppti li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:8px 0;font-size:18px}
+.toppti .plass{color:var(--accent);font-weight:800;margin-right:8px}
+.temaliste-oppforinger button.lik{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:2px 12px;font-size:14px;cursor:pointer;margin-left:8px}
+.temaliste-oppforinger button.lik[aria-pressed=true]{background:var(--accent);color:var(--bg);font-weight:700}
 .tekstbody{font-size:19px;line-height:1.75}
 .ingress{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
 .temaliste-oppforinger{list-style:none;padding:0}
@@ -153,28 +168,14 @@ footer{color:var(--muted);font-size:15px;margin-top:40px}
 a,.fulltekst,.tekstbody,.treff,.ingress,article h2,.temaliste-oppforinger li{overflow-wrap:anywhere}
 .controls>*{min-width:0}
 .controls input,.controls select{width:100%;box-sizing:border-box}
-.omarkivet>summary{display:none}
-.temaer>summary{font-size:24px;font-weight:700;color:var(--text);margin:18px 0 6px}
-.temaer>summary h2{display:inline;font-size:24px;margin:0}
 @media(max-width:700px){
 main{display:flex;flex-direction:column;padding:16px 14px 48px}
-.topbar{order:0}.controls{order:1}.omarkivet{order:2}.stats{order:3}.temaer{order:4}
-#temanote{order:5}#count{order:6}#list{order:7}#more{order:8}footer{order:9}
+.topbar{order:0}.sok{order:1}.knapper{order:2}#temapanel{order:3}#filterpanel{order:4}
+#temanote{order:5}#list{order:6}#more{order:7}.omarkivet{order:8}footer{order:9}
 .controls{grid-template-columns:1fr 1fr;margin:10px 0 4px}
-.controls input{grid-column:1/-1}
+.controls #reset{grid-column:1/-1}
 h1{font-size:26px}body{font-size:17px}.tekstbody{font-size:18px}
-#morkmodus{padding:6px 10px;font-size:14px}
-.omarkivet{margin:6px 0 0}
-.omarkivet>summary{display:block;font-size:15px}
-.omarkivet .sub{font-size:16px;margin:6px 0}
-.stats{gap:0;margin:8px 0 2px;font-size:15px;color:var(--muted)}
-.stat{background:none;border:0;border-radius:0;padding:0}
-.stat:not(:last-child)::after{content:" ·\\00a0"}
-.temaer{margin:0}
 #temanote:empty{display:none}
-#count{margin:8px 0}
-.temaer>summary{font-size:19px;margin:8px 0 4px;padding:8px 0}
-.temaer>summary h2{font-size:19px}
 a.badge,.themebtn{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:8px 12px}
 .deling a,.deling button{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:8px 16px}
 article{padding:14px}
@@ -184,21 +185,56 @@ article h2{font-size:20px}
 
 FELLES_JS = """(function(){
 var root=document.documentElement;
-function setTheme(t){root.setAttribute('data-theme',t);try{localStorage.setItem('atferdsviter-tema',t)}catch(e){}
- var b=document.getElementById('morkmodus');if(b)b.textContent=t==='dark'?'☀ Lys modus':'🌙 Mørk modus';}
-var saved=null;try{saved=localStorage.getItem('atferdsviter-tema')}catch(e){}
-setTheme(saved||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+function setTheme(){root.setAttribute('data-theme',mq&&mq.matches?'dark':'light');}
+setTheme();if(mq&&mq.addEventListener)mq.addEventListener('change',setTheme);
 document.addEventListener('click',function(e){
- if(e.target.id==='morkmodus'){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');}
  var k=e.target.closest('[data-kopier]');if(k){var url=k.getAttribute('data-kopier');
   if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){k.textContent='Lenke kopiert ✓';setTimeout(function(){k.textContent='Kopier lenke'},2000)});}}
  var d=e.target.closest('[data-del]');if(d&&navigator.share){e.preventDefault();
   navigator.share({title:document.title,url:d.getAttribute('data-del')}).catch(function(){});}
+ var l=e.target.closest('[data-lik]');if(l)likKlikk(l);
 });
+/* ---- Leserrangering: skjult poengsum, ingen tall vises ---- */
+var LIK_URL='https://kcxlssbzzcjctidpuhid.supabase.co', LIK_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtjeGxzc2J6emNqY3RpZHB1aGlkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg5MDIxMzIsImV4cCI6MjExNDQ3ODEzMn0.bHQ_BEMrV-2-cYqUccNdy6sqJd96gvhsR-MS0BM_kr8';
+function velgerId(){var v=null;try{v=localStorage.getItem('atferdsviter-velger')}catch(e){}
+ if(!v){v=(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return (c=='x'?r:(r&0x3|0x8)).toString(16)}));
+  try{localStorage.setItem('atferdsviter-velger',v)}catch(e){}}return v;}
+function liktSett(){try{return new Set(JSON.parse(localStorage.getItem('atferdsviter-likt')||'[]'))}catch(e){return new Set()}}
+function lagreLikt(sett){try{localStorage.setItem('atferdsviter-likt',JSON.stringify([...sett]))}catch(e){}}
+function likTilstand(b,pa){b.setAttribute('aria-pressed',pa?'true':'false');b.textContent=pa?'👍 Likt':'👍 Lik';}
+window.__likInit=function(){var sett=liktSett();
+ document.querySelectorAll('[data-lik]').forEach(function(b){
+  if(!LIK_URL){b.style.display='none';return;}
+  likTilstand(b,sett.has(b.getAttribute('data-lik')));});};
+function likKlikk(b){if(!LIK_URL||b.disabled)return;
+ var slug=b.getAttribute('data-lik'),sett=liktSett(),varPa=sett.has(slug);
+ likTilstand(b,!varPa);b.disabled=true;
+ fetch(LIK_URL+'/rest/v1/rpc/stemme',{method:'POST',
+  headers:{'Content-Type':'application/json','apikey':LIK_ANON,'Authorization':'Bearer '+LIK_ANON},
+  body:JSON.stringify({p_slug:slug,p_velger:velgerId()})})
+ .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+ .then(function(pa){if(pa)sett.add(slug);else sett.delete(slug);lagreLikt(sett);likTilstand(b,!!pa);})
+ .catch(function(){likTilstand(b,varPa);})
+ .finally(function(){b.disabled=false;});}
+function lastToppTi(){var el=document.getElementById('toppti');if(!el)return;
+ if(!LIK_URL){el.innerHTML='<li>Listen er ikke klar ennå.</li>';return;}
+ fetch(LIK_URL+'/rest/v1/rpc/topp_ti',{method:'POST',
+  headers:{'Content-Type':'application/json','apikey':LIK_ANON,'Authorization':'Bearer '+LIK_ANON},
+  body:'{}'})
+ .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+ .then(function(rader){var t=window.__TITLER||{};
+  var html=rader.filter(function(r){return t[r.slug]}).map(function(r,i){
+   return '<li><span class="plass">'+(i+1)+'.</span><a href="/tekst/'+r.slug+'.html">'
+    +t[r.slug][0].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</a> '
+    +'<span class="meta">'+t[r.slug][1]+'</span></li>';}).join('');
+  el.innerHTML=html||'<li>Ingen tekster ennå.</li>';})
+ .catch(function(){el.innerHTML='<li>Listen kunne ikke lastes.</li>';});}
+document.addEventListener('DOMContentLoaded',function(){window.__likInit();lastToppTi();});
 })();
 """
 
-HEAD_TEMA_SCRIPT = """<script>(function(){try{var t=localStorage.getItem('atferdsviter-tema');if(t)document.documentElement.setAttribute('data-theme',t);else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark')}catch(e){}})();</script>"""
+HEAD_TEMA_SCRIPT = """<script>(function(){try{if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-theme','dark')}catch(e){}})();</script>"""
 
 
 def head(title, desc, canonical, og_type="website", extra=""):
@@ -221,9 +257,11 @@ def head(title, desc, canonical, og_type="website", extra=""):
 </head>"""
 
 
-def deling(url, title):
+def deling(url, title, slug=None):
+    lik = (f'<button type="button" class="lik" data-lik="{esc(slug)}" '
+           f'aria-pressed="false">👍 Lik</button>') if slug else ""
     return f"""<div class="deling">
-<button type="button" data-kopier="{esc(url)}">Kopier lenke</button></div>"""
+<button type="button" data-kopier="{esc(url)}">Kopier lenke</button>{lik}</div>"""
 
 
 def bilde_note(d):
@@ -319,7 +357,7 @@ def main():
                     f'<meta property="article:author" content="{AUTHOR}">'
                     f'<script type="application/ld+json">{ld}</script>\n')
         page += f"""<body><main>
-<div class="topbar"><nav><a href="/">← Arkivet</a></nav><button type="button" id="morkmodus">🌙 Mørk modus</button></div>
+<div class="topbar"><nav><a href="/">← Arkivet</a></nav></div>
 <article>
 <div class="meta">{norsk_dato(d['date'])} · {lesetid(d['text'])} min lesetid</div>
 <h1>{esc(d['title'])}</h1>
@@ -330,7 +368,7 @@ def main():
 </div>
 {('<p>' + tema_badges + '</p>') if tema_badges else ''}
 <p><a href="{esc(d['link'])}" target="_blank" rel="noopener">Originalen på Facebook →</a></p>
-{deling(url, d['title'])}
+{deling(url, d['title'], d['slug'])}
 </article>
 {related_html}
 <footer>Tekst av {AUTHOR}, først publisert på Facebook {norsk_dato(d['date'])}. <a href="/">Tilbake til arkivet</a></footer>
@@ -350,11 +388,13 @@ def main():
             else:
                 link = f"/#oppforing-{d['slug']}"
                 badge = '<span class="badge">Fulltekst kommer</span>'
+            lik = (f'<button type="button" class="lik" data-lik="{esc(d["slug"])}" '
+                   f'aria-pressed="false">👍 Lik</button>') if d.get("text") else ""
             items.append(f'<li><span class="meta">{norsk_dato(d["date"])}</span> '
-                         f'<a href="{link}">{esc(d["title"])}</a> {badge}</li>')
+                         f'<a href="{link}">{esc(d["title"])}</a> {badge}{lik}</li>')
         page = head(f"{t} – Arild Karlsens tekster – Atferdsviter", desc, url)
         page += f"""<body><main>
-<div class="topbar"><nav><a href="/">← Arkivet</a></nav><button type="button" id="morkmodus">🌙 Mørk modus</button></div>
+<div class="topbar"><nav><a href="/">← Arkivet</a></nav></div>
 <h1>{esc(t)}</h1>
 <p class="sub">{esc(intro)}</p>
 <p>{count} oppføringer. <a href="/?tema={esc(t)}">Filtrer på dette temaet i arkivet</a> for å kombinere med søk, år og relevans.</p>
@@ -371,11 +411,6 @@ def main():
     tema_links = "".join(
         f'<a class="badge" href="/tema/{theme_slug[t]}.html">{esc(t)} ({c})</a>'
         for t, c in themes.most_common())
-    stats = (f'<div class="stat"><strong>{len(D)}</strong> oppføringer</div>'
-             f'<div class="stat"><strong>{len(full)}</strong> med hele teksten</div>'
-             f'<div class="stat"><strong>2010–2026</strong></div>'
-             f'<div class="stat"><strong>{sum(1 for d in D if d["source"]=="Profil")}</strong> fra profilen</div>'
-             f'<div class="stat"><strong>{sum(1 for d in D if d["source"]!="Profil")}</strong> fra grupper</div>')
     desc = (f"{AUTHOR}s atferdsanalytiske tekster fra Facebook 2010–2026: "
             f"{len(D)} oppføringer, {len(full)} med hele teksten, søk og tema-filtre.")
     ld = json.dumps({
@@ -408,15 +443,15 @@ def main():
     index = head("Atferdsviter – Arild Karlsens tekster", desc, BASE + "/",
                  extra=f'<script type="application/ld+json">{ld}</script>\n')
     index += f"""<body><main>
-<div class="topbar"><h1>Atferdsviter</h1><button type="button" id="morkmodus">🌙 Mørk modus</button></div>
-<details class="omarkivet" open><summary>Om arkivet</summary><p class="sub">{AUTHOR}s atferdsanalytiske tekster fra Facebook, 2010–2026. Der hele teksten er hentet, kan den leses her; lenken til originalen på Facebook står alltid ved. Oppføringer uten hele teksten har foreløpig bare tittel, dato og lenke. Nye innlegg legges til hver dag.</p></details>
-<div class="stats">{stats}</div>
-<details class="temaer" open><summary><h2>Temaer</h2></summary>
-<div class="temaliste">{tema_links}</div></details>
-<div class="controls"><input id="q" aria-label="Søk i tittel, tema, oppsummering eller hele teksten" placeholder="Søk i arkivet …"><select id="theme" aria-label="Tema"><option value="">Alle temaer</option></select><select id="year" aria-label="År"><option value="">Alle år</option></select><select id="source" aria-label="Kilde"><option value="">Profil og grupper</option><option>Profil</option><option>Gruppe</option></select><select id="rel" aria-label="Relevans"><option value="">All relevans</option><option>kjerne</option><option>grensetilfelle</option><option>uklar</option></select><button type="button" id="reset">Nullstill</button></div>
+<div class="topbar"><h1>Atferdsviter</h1></div>
+<div class="sok"><input id="q" aria-label="Søk i tittel, tema, oppsummering eller hele teksten" placeholder="Søk i arkivet …"></div>
+<div class="knapper"><a class="hoved" href="/topp-ti.html">De beste tekstene</a><button type="button" id="temaknapp" aria-expanded="false" aria-controls="temapanel">Temaer</button><button type="button" id="filterknapp" aria-expanded="false" aria-controls="filterpanel">Filtrer</button></div>
+<div id="temapanel" hidden><div class="temaliste">{tema_links}</div></div>
+<div id="filterpanel" hidden><div class="controls"><select id="theme" aria-label="Tema"><option value="">Alle temaer</option></select><select id="year" aria-label="År"><option value="">Alle år</option></select><select id="source" aria-label="Kilde"><option value="">Profil og grupper</option><option>Profil</option><option>Gruppe</option></select><select id="rel" aria-label="Relevans"><option value="">All relevans</option><option>kjerne</option><option>grensetilfelle</option><option>uklar</option></select><button type="button" id="reset">Nullstill</button></div></div>
 <p class="note" id="temanote"></p>
-<p id="count"></p><section id="list"></section><button type="button" id="more">Vis flere</button>
-<footer>Tekster av {AUTHOR}. Temaene er satt med nøkkelordmatching; en oppføring kan ha flere temaer.</footer>
+<section id="list"></section><button type="button" id="more">Vis flere</button>
+<details class="omarkivet"><summary>Arild Karlsens tekster 2010–2026 · Om arkivet</summary><p class="sub">{AUTHOR}s atferdsanalytiske tekster fra Facebook, 2010–2026: {len(D)} oppføringer, {len(full)} med hele teksten, {sum(1 for d in D if d["source"]=="Profil")} fra profilen og {sum(1 for d in D if d["source"]!="Profil")} fra grupper. Der hele teksten er hentet, kan den leses her; lenken til originalen på Facebook står alltid ved. Oppføringer uten hele teksten har foreløpig bare tittel, dato og lenke. Nye innlegg legges til hver dag. Temaene er satt med nøkkelordmatching; en oppføring kan ha flere temaer.</p></details>
+<footer>Tekster av {AUTHOR}.</footer>
 </main>
 {arkivdata_scripts}
 <script>const D={arkivdata_expr};
@@ -425,8 +460,22 @@ const THEME_SLUG={json.dumps(theme_slug, ensure_ascii=False)};
 </script></body></html>"""
     (out / "index.html").write_text(index, encoding="utf-8")
 
+    # ---- De beste tekstene (skjult rangering; ingen tall i HTML) ----
+    titler = {d["slug"]: [d["title"][:110], norsk_dato(d["date"])] for d in full}
+    tt_url = f"{BASE}/topp-ti.html"
+    tt = head("De beste tekstene – Atferdsviter", "De beste tekstene fra arkivet.", tt_url)
+    tt += f"""<body><main>
+<div class="topbar"><nav><a href="/">← Arkivet</a></nav></div>
+<h1>De beste tekstene</h1>
+<ol class="toppti" id="toppti"><li>Laster …</li></ol>
+<footer><a href="/">Tilbake til arkivet</a></footer>
+</main>
+<script>window.__TITLER={json.dumps(titler, ensure_ascii=False)};</script>
+</body></html>"""
+    (out / "topp-ti.html").write_text(tt, encoding="utf-8")
+
     # ---- Sitemap + robots ----
-    urls = [(BASE + "/", max(d["date"] for d in D))]
+    urls = [(BASE + "/", max(d["date"] for d in D)), (f"{BASE}/topp-ti.html", max(d["date"] for d in D))]
     urls += [(f"{BASE}/tema/{theme_slug[t]}.html",
               max(d["date"] for d in by_theme[t])) for t in themes]
     urls += [(f"{BASE}/tekst/{d['slug']}.html", d["date"]) for d in full]
@@ -445,7 +494,9 @@ const THEME_SLUG={json.dumps(theme_slug, ensure_ascii=False)};
 
 
 ARKIV_JS = r"""
-if(matchMedia('(max-width:700px)').matches)for(const d of document.querySelectorAll('.omarkivet,.temaer'))d.removeAttribute('open');
+for(const [knapp,panel] of [['temaknapp','temapanel'],['filterknapp','filterpanel']]){
+  const b=document.getElementById(knapp),p=document.getElementById(panel);
+  if(b&&p)b.onclick=()=>{const apne=p.hidden;p.hidden=!apne;b.setAttribute('aria-expanded',apne?'true':'false');};}
 const NYESTE=new Set(D.map((x,i)=>[x,i]).sort((a,b)=>b[0].date.localeCompare(a[0].date)||a[1]-b[1]).slice(0,10).map(p=>p[0]));
 let shown=100, single=null;
 const $=id=>document.getElementById(id);
@@ -513,10 +564,9 @@ function filtered(){
     &&(!yr||r.x.date.startsWith(yr))&&(!so||r.x.source===so)&&(!rl||r.x.rel===rl));}
 function render(){
   const f=filtered();
-  $('count').textContent=single?'Viser én oppføring. Trykk Nullstill for hele arkivet.'
-    :'Viser '+Math.min(shown,f.length)+' av '+f.length+' oppføringer';
+  if(single)$('temanote').innerHTML='Viser én oppføring. <a href="/">Vis hele arkivet</a>';
   const th=$('theme').value;
-  $('temanote').innerHTML=(th&&THEME_SLUG[th])?'<a href="/tema/'+THEME_SLUG[th]+'.html">Les om temaet '+esc(th)+' →</a>':'';
+  if(!single)$('temanote').innerHTML=(th&&THEME_SLUG[th])?'<a href="/tema/'+THEME_SLUG[th]+'.html">Les om temaet '+esc(th)+' →</a>':'';
   $('list').innerHTML=f.slice(0,shown).map(r=>{const x=r.x;
     const fast=x.text?'/tekst/'+x.slug+'.html':'/#oppforing-'+x.slug;
     const fastAbs='https://atferdsviter.no'+fast;
@@ -528,9 +578,10 @@ function render(){
             :'<p class="kommer">Fulltekst kommer – foreløpig bare tittel, dato og lenke.</p>')
     +((x.themes||[]).length?`<p>${x.themes.map(t=>`<a class="badge" href="/tema/${THEME_SLUG[t]}.html" title="Tema-side">${esc(t)}</a>`).join('')}</p>`:'')
     +`<p><a href="${x.link}" target="_blank" rel="noopener">Originalen på Facebook →</a></p>`
-    +`<div class="deling"><button type="button" data-kopier="${fastAbs}">Kopier lenke</button></div>`
+    +`<div class="deling"><button type="button" data-kopier="${fastAbs}">Kopier lenke</button>${x.text?'<button type="button" class="lik" data-lik="'+x.slug+'" aria-pressed="false">👍 Lik</button>':''}</div>`
     +`</article>`;}).join('');
-  $('more').style.display=shown<f.length?'':'none';}
+  $('more').style.display=shown<f.length?'':'none';
+  if(window.__likInit)window.__likInit();}
 for(const id of ['q','theme','year','source','rel'])$(id).addEventListener('input',()=>{single=null;shown=100;render()});
 $('reset').onclick=()=>{single=null;$('q').value='';$('theme').value='';$('year').value='';$('source').value='';$('rel').value='';shown=100;history.replaceState(null,'','/');render()};
 $('more').onclick=()=>{shown+=200;render()};
