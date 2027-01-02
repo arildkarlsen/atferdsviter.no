@@ -94,7 +94,7 @@ def norsk_dato(iso):
 
 
 def utdrag(entry, maxlen=180):
-    src = (entry.get("summary") or entry.get("text") or "").replace("\n", " ")
+    src = (entry.get("poeng") or entry.get("summary") or entry.get("text") or "").replace("\n", " ")
     src = re.sub(r"\s+", " ", src).strip()
     if len(src) <= maxlen:
         return src
@@ -115,7 +115,10 @@ def _kutt(s, maxlen):
 
 
 def sammendrag(entry):
-    """Samme logikk som sammendrag() i arkiv-JS-en (arkivkortene)."""
+    """Samme logikk som sammendrag() i arkiv-JS-en (arkivkortene).
+    Poengsammendrag (data/poengsammendrag.json) går foran alt annet."""
+    if (entry.get("poeng") or "").strip():
+        return _rydd_tekst(entry["poeng"])
     if (entry.get("summary") or "").strip():
         return _rydd_tekst(entry["summary"])
     if not entry.get("text"):
@@ -355,6 +358,18 @@ def main():
         used[slug] = 1
         d["slug"] = slug
 
+    # Poengsammendrag: håndskrevne oppsummeringer av viktigste poeng,
+    # slug -> tekst i data/poengsammendrag.json (utvides etter hvert).
+    poeng_fil = out / "data" / "poengsammendrag.json"
+    poeng = {}
+    if poeng_fil.exists():
+        poeng = json.loads(poeng_fil.read_text(encoding="utf-8"))
+    for d in D:
+        if poeng.get(d["slug"]):
+            d["poeng"] = poeng[d["slug"]]
+        else:
+            d.pop("poeng", None)
+
     themes = Counter(t for d in D for t in d.get("themes", []))
     theme_slug = {t: slugify(t) for t in themes}
     by_theme = defaultdict(list)
@@ -402,7 +417,7 @@ def main():
 <article>
 <div class="meta">{norsk_dato(d['date'])} · {lesetid(d['text'])} min lesetid</div>
 <h1>{esc(d['title'])}</h1>
-{('<div class="ingress"><strong>Om teksten:</strong> ' + esc(d['summary']) + '</div>') if d.get('summary') else ''}
+{('<div class="ingress"><strong>Om teksten:</strong> ' + esc(d.get('poeng') or d['summary']) + '</div>') if (d.get('poeng') or d.get('summary')) else ''}
 {bilde_note(d)}
 <div class="tekstbody">
 {paragraphs(d['text'])}
@@ -586,6 +601,7 @@ function ndato(iso){const p=(iso||'').split('-');return p.length===3?parseInt(p[
 function ryddTekst(s){return (s||'').replace(/@\[\d+:\d+:([^\]]+)\]/g,'$1').replace(/\*\*/g,'').replace(/\s+/g,' ').trim();}
 function kutt(s,max){if(s.length<=max)return s;const k=s.slice(0,max);const i=k.lastIndexOf(' ');return (i>40?k.slice(0,i):k)+'…';}
 function sammendrag(x){
+  if(x.poeng&&x.poeng.trim())return ryddTekst(x.poeng);
   if(x.summary&&x.summary.trim())return ryddTekst(x.summary);
   if(!x.text)return '';
   const tekst=ryddTekst(x.text),tittel=ryddTekst(x.title);

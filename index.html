@@ -83,6 +83,7 @@ function ndato(iso){const p=(iso||'').split('-');return p.length===3?parseInt(p[
 function ryddTekst(s){return (s||'').replace(/@\[\d+:\d+:([^\]]+)\]/g,'$1').replace(/\*\*/g,'').replace(/\s+/g,' ').trim();}
 function kutt(s,max){if(s.length<=max)return s;const k=s.slice(0,max);const i=k.lastIndexOf(' ');return (i>40?k.slice(0,i):k)+'…';}
 function sammendrag(x){
+  if(x.poeng&&x.poeng.trim())return ryddTekst(x.poeng);
   if(x.summary&&x.summary.trim())return ryddTekst(x.summary);
   if(!x.text)return '';
   const tekst=ryddTekst(x.text),tittel=ryddTekst(x.title);
